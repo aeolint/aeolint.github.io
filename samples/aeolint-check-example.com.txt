@@ -1,0 +1,104 @@
+AEOLint — The all-in-one linter for SEO, AEO, and GEO
+Target: https://example.com
+Preset: recommended
+HTTP status: 200
+
+Score: 58/100 (grade F)  [#################.............]
+Errors: 3  Warnings: 5  Infos: 3
+
+Error (3):
+---------
+  [seo/description-missing] The page has no meta description.
+      fix: Add a <meta name="description"> of 50-160 characters.
+      | <meta name="description" content="A concise 50-160 character summary of this page.">
+      at: head > meta[name=description]
+
+  [seo/h1-missing] The page has no <h1> element.
+      fix: Add exactly one <h1> that states the page's main subject.
+      | <h1>What is AEO (Answer Engine Optimization)?</h1>
+      at: body > h1
+
+  [seo/canonical-missing] The page has no <link rel="canonical"> element.
+      fix: Add an absolute canonical URL pointing at this page.
+      | <link rel="canonical" href="https://example.com/page">
+      at: head > link[rel=canonical]
+
+Warning (5):
+-----------
+  [seo/robots-missing] robots.txt could not be fetched, or the response was not a robots.txt.
+      fix: Publish a robots.txt at the site root so crawlers know what to fetch.
+      | User-agent: *
+      | Allow: /
+      | 
+      | Sitemap: https://example.com/sitemap.xml
+      at: /robots.txt
+
+  [seo/sitemap-missing] sitemap.xml could not be fetched, or the response was not a sitemap.
+      fix: Publish a sitemap.xml listing the important pages of the site.
+      | <?xml version="1.0" encoding="UTF-8"?>
+      | <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+      |   <url><loc>https://example.com/</loc></url>
+      | </urlset>
+      at: /sitemap.xml
+
+  [seo/opengraph-missing] Missing OpenGraph meta tag(s): og:title, og:description, og:image.
+      fix: Add all three OpenGraph tags so social and AI previews render correctly.
+      | <meta property="og:title" content="...">
+      | <meta property="og:description" content="...">
+      | <meta property="og:image" content="https://example.com/og.png">
+      at: head > meta[property^=og:]
+
+  [aeo/ai-crawlers-robots-missing] robots.txt is not available, so AI crawler access cannot be verified.
+      fix: Publish a robots.txt that explicitly allows AI crawlers.
+      | User-agent: OAI-SearchBot
+      | Allow: /
+      | 
+      | User-agent: Claude-SearchBot
+      | Allow: /
+      | 
+      | User-agent: PerplexityBot
+      | Allow: /
+      | 
+      | User-agent: GPTBot
+      | Allow: /
+      | 
+      | User-agent: ClaudeBot
+      | Allow: /
+      | 
+      | User-agent: Google-Extended
+      | Allow: /
+      | 
+      at: /robots.txt
+
+  [aeo/jsonld-missing] No JSON-LD structured data found.
+      fix: Add a JSON-LD block so answer engines can classify and quote the page.
+      | <script type="application/ld+json">
+      | {
+      |   "@context": "https://schema.org",
+      |   "@type": "FAQPage",
+      |   "mainEntity": []
+      | }
+      | </script>
+      at: head > script[type="application/ld+json"]
+
+Info (3):
+--------
+  [aeo/llms-txt-missing] /llms.txt is missing.
+      fix: Optional: publish an /llms.txt that gives AI agents a curated map of your site.
+      | # AEOLint
+      | 
+      | > The all-in-one linter for SEO, AEO, and GEO.
+      | 
+      | ## Docs
+      | - [Getting started](https://example.com/docs/start): how to install and run AEOLint.
+      at: /llms.txt
+
+  [aeo/question-headings-missing] The page has no headings to frame answers with.
+      fix: Add headings that phrase the reader's question, e.g. `What is ...?`.
+      at: body headings
+
+  [aeo/tldr-missing] The first paragraph does not lead with a direct answer.
+      fix: Start the content with the conclusion (or a `TL;DR:` line) before the details.
+      | <p><strong>TL;DR:</strong> AEOLint checks SEO, AEO and GEO in one pass.</p>
+      at: body > p
+

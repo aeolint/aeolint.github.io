@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AEOLint —— SEO / AEO / GEO 一体化检查器 | AI 搜索优化体检</title>
+<meta name="description" content="AEOLint 是一款免费开源的 SEO 检查器与 AEO 检测工具。一次扫描你的网站，同时体检 SEO、AEO（答案引擎优化）与 GEO（生成式引擎优化）：canonical 标签、meta description、图片 alt、llms.txt、AI 爬虫准入、JSON-LD 结构化数据，共 31 条规则。" />
+<meta name="keywords" content="seo检查器, AEO检测, GEO优化, llms.txt检查, AI爬虫检测, 网站seo体检, seo lint工具, 答案引擎优化, 生成式引擎优化, 网站seo检测工具, aeo checker" />
+<link rel="canonical" href="https://aeolint.github.io/zh/" />
+<link rel="alternate" hreflang="en" href="https://aeolint.github.io/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://aeolint.github.io/zh/" />
+<link rel="alternate" hreflang="x-default" href="https://aeolint.github.io/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="AEOLint" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="AEOLint" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:url" content="https://aeolint.github.io/zh/" />
+<meta property="og:title" content="AEOLint —— SEO / AEO / GEO 一体化检查器" />
+<meta property="og:description" content="一次体检你的网站：SEO 技术基础、AI 爬虫准入、llms.txt、JSON-LD 结构化数据与答案引擎就绪度。31 条规则，免费开源。" />
+<meta property="og:image" content="https://aeolint.github.io/assets/og.png" />
+<meta property="og:image:alt" content="AEOLint —— SEO、AEO 与 GEO 的一体化检查器" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AEOLint —— SEO / AEO / GEO 一体化检查器" />
+<meta name="twitter:description" content="一次体检你的网站：SEO 技术基础、AI 爬虫准入、llms.txt、JSON-LD 与答案引擎就绪度。31 条规则，免费开源。" />
+<meta name="twitter:image" content="https://aeolint.github.io/assets/og.png" />
+<meta name="twitter:image:alt" content="AEOLint —— SEO、AEO 与 GEO 的一体化检查器" />
+
+<link rel="icon" href="https://aeolint.github.io/assets/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://aeolint.github.io/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://aeolint.github.io/llms.txt" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aeolint.github.io/#website",
+      "url": "https://aeolint.github.io/",
+      "name": "AEOLint",
+      "inLanguage": "zh-Hans",
+      "description": "AEOLint is the all-in-one linter for SEO, AEO and GEO. Audit your website for Google, ChatGPT and Perplexity.",
+      "publisher": {
+        "@id": "https://aeolint.github.io/#app"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://aeolint.github.io/#app",
+      "name": "AEOLint",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "SEO auditing",
+      "operatingSystem": "macOS, Linux, Windows",
+      "url": "https://aeolint.github.io/",
+      "downloadUrl": "https://crates.io/crates/aeolint",
+      "softwareVersion": "0.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "description": "AEOLint is a free and open source static linter that audits a website across SEO, AEO (Answer Engine Optimization) and GEO (Generative Engine Optimization). It checks 31 rules covering technical SEO, AI crawler access, llms.txt, JSON-LD structured data and answer-engine readiness.",
+      "featureList": [
+        "31 rules: 16 technical SEO + 15 AEO/GEO",
+        "Audits a live URL or a local static build directory",
+        "recommended, seo and aeo/geo presets",
+        "JSON output for CI pipelines and AI agents",
+        "Free and open source (MIT or Apache-2.0)"
+      ],
+      "softwareHelp": {
+        "@type": "WebPage",
+        "name": "AEOLint documentation",
+        "url": "https://aeolint.dev"
+      }
+    }
+  ]
+}
+</script>
+<style>
+
+:root {
+  --bg: #0b1020;
+  --bg-soft: #111834;
+  --panel: #151d3d;
+  --panel-2: #1b2450;
+  --line: #2a3565;
+  --text: #e8ecf8;
+  --muted: #a9b4d4;
+  --accent: #6ee7b7;
+  --accent-2: #7dd3fc;
+  --accent-ink: #04231a;
+  --err: #fca5a5;
+  --warn: #fcd34d;
+  --info: #93c5fd;
+  --maxw: 62rem;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+code, pre, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+
+a { color: var(--accent-2); text-underline-offset: 3px; }
+a:hover { color: #bae6fd; }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
+
+.skip {
+  position: absolute; left: -9999px; top: 0; background: var(--accent);
+  color: var(--accent-ink); padding: .6rem 1rem; z-index: 10;
+}
+.skip:focus { left: 0; }
+
+/* ---- header ---- */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: rgba(11, 16, 32, .92);
+  position: sticky; top: 0; z-index: 5;
+}
+.site-header .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; min-height: 3.5rem; flex-wrap: wrap;
+}
+.brand {
+  font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em;
+  color: var(--text); text-decoration: none;
+}
+.brand span { color: var(--accent); }
+.site-nav { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .92rem; }
+.site-nav a { color: var(--muted); text-decoration: none; }
+.site-nav a:hover { color: var(--text); text-decoration: underline; }
+
+/* ---- hero ---- */
+.hero { padding: 3.5rem 0 2.5rem; }
+.hero h1 {
+  font-size: clamp(1.9rem, 5.2vw, 3rem);
+  line-height: 1.15; letter-spacing: -.02em; margin: 0 0 .75rem;
+}
+.hero .tagline { font-size: clamp(1.02rem, 2.4vw, 1.2rem); color: var(--muted); margin: 0 0 1.25rem; max-width: 46rem; }
+.hero .lede { color: var(--text); max-width: 46rem; }
+.eyebrow {
+  display: inline-block; font-size: .78rem; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--accent); background: rgba(110, 231, 183, .1);
+  border: 1px solid rgba(110, 231, 183, .3);
+  padding: .25rem .6rem; border-radius: 999px; margin-bottom: 1rem;
+}
+
+/* ---- buttons ---- */
+.cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.75rem 0 1rem; }
+.btn {
+  display: inline-block; padding: .8rem 1.4rem; border-radius: .55rem;
+  font-weight: 650; text-decoration: none; font-size: 1rem; border: 1px solid transparent;
+}
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: #86f0c6; color: var(--accent-ink); }
+.btn-secondary { background: var(--panel); color: var(--text); border-color: var(--line); }
+.btn-secondary:hover { background: var(--panel-2); color: var(--text); }
+.cta-note { color: var(--muted); font-size: .92rem; }
+
+/* ---- sections ---- */
+section { padding: 2.75rem 0; border-top: 1px solid var(--line); }
+section:first-of-type { border-top: 0; }
+h2 { font-size: clamp(1.4rem, 3.2vw, 1.85rem); letter-spacing: -.015em; margin: 0 0 .6rem; }
+h3 { font-size: 1.12rem; margin: 2rem 0 .6rem; }
+.section-lede { color: var(--muted); max-width: 46rem; margin: 0 0 1.25rem; }
+
+/* ---- cards ---- */
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.card {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: .7rem; padding: 1.1rem 1.15rem;
+}
+.card h3 { margin: 0 0 .4rem; font-size: 1.02rem; }
+.card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.card .tag {
+  display: inline-block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--accent-2); border: 1px solid var(--line); border-radius: 999px;
+  padding: .1rem .55rem; margin-bottom: .55rem;
+}
+
+/* ---- code ---- */
+pre {
+  background: #060a18; border: 1px solid var(--line); border-radius: .6rem;
+  padding: 1rem 1.1rem; overflow-x: auto; font-size: .86rem; line-height: 1.55;
+  color: #d6e2ff; margin: 0 0 1rem;
+}
+pre code { font-size: inherit; }
+.code-label {
+  font-size: .8rem; color: var(--muted); margin: 0 0 .4rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+code:not(pre code) {
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: .3rem;
+  padding: .08em .35em; font-size: .88em;
+}
+.tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.tab {
+  font-size: .85rem; padding: .3rem .7rem; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+pre:target, .tab:target { }
+
+/* ---- tables ---- */
+.table-wrap { overflow-x: auto; margin-bottom: 1.25rem; border-radius: .6rem; border: 1px solid var(--line); }
+table.rules { width: 100%; border-collapse: collapse; font-size: .9rem; }
+table.rules th, table.rules td { text-align: left; padding: .55rem .8rem; vertical-align: top; }
+table.rules thead th {
+  background: var(--panel-2); font-size: .78rem; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--muted); white-space: nowrap;
+}
+table.rules tbody tr { border-top: 1px solid var(--line); }
+table.rules tbody tr:nth-child(even) { background: rgba(255,255,255,.02); }
+code.rid { white-space: nowrap; font-size: .84rem; background: none; border: 0; padding: 0; color: var(--accent-2); }
+.sev {
+  display: inline-block; font-size: .74rem; font-weight: 650; padding: .1rem .5rem;
+  border-radius: .3rem; white-space: nowrap;
+}
+.sev-error { background: rgba(252,165,165,.15); color: var(--err); border: 1px solid rgba(252,165,165,.35); }
+.sev-warning { background: rgba(252,211,77,.14); color: var(--warn); border: 1px solid rgba(252,211,77,.32); }
+.sev-info { background: rgba(147,197,253,.14); color: var(--info); border: 1px solid rgba(147,197,253,.32); }
+.rule-group { scroll-margin-top: 4.5rem; }
+
+/* ---- misc lists ---- */
+ul.plain { padding-left: 1.1rem; margin: 0 0 1rem; }
+ul.plain li { margin-bottom: .3rem; }
+dl.faq { margin: 0; }
+dl.faq dt { font-weight: 650; margin-top: 1rem; }
+dl.faq dd { margin: .3rem 0 0; color: var(--muted); }
+
+.stat-row { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.5rem; }
+.stat {
+  background: var(--panel); border: 1px solid var(--line); border-radius: .6rem;
+  padding: .6rem .95rem; font-size: .88rem; color: var(--muted);
+}
+.stat b { color: var(--text); font-size: 1.05rem; display: block; line-height: 1.3; }
+
+.linkrow { display: flex; flex-wrap: wrap; gap: .6rem; }
+.linkrow a {
+  background: var(--panel); border: 1px solid var(--line); border-radius: .5rem;
+  padding: .5rem .85rem; text-decoration: none; font-size: .92rem; color: var(--text);
+}
+.linkrow a:hover { background: var(--panel-2); }
+.linkrow a span { color: var(--muted); font-size: .82rem; display: block; }
+
+footer {
+  border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; color: var(--muted); font-size: .9rem;
+}
+footer a { color: var(--accent-2); }
+.footer-grid { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; justify-content: space-between; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 30rem) {
+  body { font-size: 16px; }
+  .site-nav { font-size: .85rem; gap: .75rem; }
+  pre { font-size: .78rem; }
+  table.rules { font-size: .85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://aeolint.github.io/zh/">AEOLint<span>.</span></a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="#rules">规则清单</a>
+      <a href="#install">安装</a>
+      <a href="#usage">用法</a>
+      <a href="#output">输出</a>
+      <a href="#faq">常见问题</a>
+      <a href="https://aeolint.github.io/" hreflang="en">English</a>
+      <a href="https://www.x-cmd.com/aeolint/">在线检测</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">免费开源 · MIT / Apache-2.0</span>
+    <h1>AEOLint —— SEO、AEO 与 GEO 的一体化检查器</h1>
+    <p class="tagline">体检你的网站，让它同时面对 Google、ChatGPT 与 Perplexity。</p>
+    <p class="lede">
+      AEOLint 是面向新一代互联网的一站式静态检查器。一次读取页面，同时从三个维度打分：
+      <strong>SEO</strong>（传统技术地基）、<strong>AEO</strong>（答案引擎优化 —— ChatGPT 与
+      Perplexity 能不能抓取、解析并引用你）、<strong>GEO</strong>（生成式引擎优化 ——
+      同一份内容，衡量生成式引擎能否抽取与引用）。31 条规则，一次扫描，一个分数。
+    </p>
+    <p class="lede">
+      道理很简单：<strong>SEO 是地基，AEO/GEO 是 AI 时代的增量。</strong>
+      技术层面就摇摇欲坠的页面，无论文案写得多好，也不会被答案引擎引用。AEOLint 先查地基，再叠上 AI 时代的规则。
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://www.x-cmd.com/aeolint/">现在就检测你的网站 →</a>
+      <a class="btn btn-secondary" href="#install">先装 CLI</a>
+    </div>
+    <p class="cta-note">
+      免费，无需注册，无需构建。喜欢在终端里干活？CLI 能在本地或 CI 里跑同样的体检。
+    </p>
+
+    <div class="stat-row">
+      <div class="stat"><b>31</b>条规则</div>
+      <div class="stat"><b>16</b>条 SEO 规则</div>
+      <div class="stat"><b>15</b>条 AEO / GEO 规则</div>
+      <div class="stat"><b>￥0</b>免费开源</div>
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <h2>AEOLint 到底查什么</h2>
+    <p class="section-lede">
+      输入一个网址或一个本地构建目录，一次扫描就完事 —— 不用再挨个去开那十几个免费的在线检测工具。
+    </p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">SEO</span>
+        <h3>技术 SEO 地基</h3>
+        <p>title 与 meta description 的有无和长度、是否只有一个 H1、标题层级是否跳级、
+        canonical 标签、robots.txt 与 sitemap.xml、HTTP 状态码、<code>X-Robots-Tag</code>、
+        <code>Link: rel=canonical</code> 冲突、图片 alt 文本、OpenGraph 标签。</p>
+      </div>
+      <div class="card">
+        <span class="tag">AEO</span>
+        <h3>AI 爬虫准入检测</h3>
+        <p>robots.txt 到底挡没挡关键 AI 爬虫，而且区分两类：<strong>检索型</strong>
+        （<code>OAI-SearchBot</code>、<code>Claude-SearchBot</code>、<code>PerplexityBot</code>）
+        与<strong>训练型</strong>（<code>GPTBot</code>、<code>ClaudeBot</code>、
+        <code>Google-Extended</code>、<code>CCBot</code>、<code>Bytespider</code>）。
+        挡检索型判 Error，挡训练型只判 Warning。</p>
+      </div>
+      <div class="card">
+        <span class="tag">AEO</span>
+        <h3>llms.txt 检查</h3>
+        <p><code>/llms.txt</code> 存不存在、有没有内容、有没有 H1 标题、有没有 blockquote 摘要、
+        有没有链到关键页面，以及链接是否用
+        <code>- [Title](url): description</code> 格式。</p>
+      </div>
+      <div class="card">
+        <span class="tag">AEO</span>
+        <h3>结构化数据与答案就绪度</h3>
+        <p>JSON-LD 有没有、JSON 合不合法、类型是不是高价值类型
+        （<code>FAQPage</code>、<code>HowTo</code>、<code>Article</code>、
+        <code>Organization</code>）。再加上正文是否有足够的服务端渲染文本、标题是不是
+        疑问句式、首段有没有先给结论。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>安装</h2>
+    <p class="section-lede">
+      两种分发方式，同一个产品。规则 ID、严重级别、提示文案、报告排版完全一致。
+    </p>
+
+    <div class="tabs" aria-hidden="true">
+      <span class="tab">cargo install aeolint</span>
+      <span class="tab">npx aeolint</span>
+    </div>
+
+    <p class="code-label"># Rust —— crates.io</p>
+    <pre><code>cargo install aeolint
+aeolint --version</code></pre>
+
+    <p class="code-label"># Node —— npm，不用装</p>
+    <pre><code>npx aeolint check https://example.com</code></pre>
+
+    <p class="code-label"># 或者全局安装 npm 包</p>
+    <pre><code>npm install -g aeolint
+aeolint check https://example.com</code></pre>
+
+    <p class="cta-note">
+      crates.io 上的 Rust 二进制包和 npm 上的 Node 包，规则、级别、报告格式完全一致。
+      偏 Rust？<code>cargo install aeolint</code> 一步到位，不需要装 Node。
+    </p>
+  </div>
+</section>
+
+<section id="usage">
+  <div class="wrap">
+    <h2>用法</h2>
+    <p class="section-lede">
+      审计线上网址、审计本地静态构建目录、用 preset 收窄规则集，或者输出 JSON 交给 CI。
+    </p>
+
+    <h3>审计线上网址</h3>
+    <pre><code>aeolint check https://example.com</code></pre>
+
+    <h3>审计本地静态构建目录</h3>
+    <p class="section-lede">
+      指向一个含 <code>index.html</code> 的目录即可，同级的
+      <code>robots.txt</code>、<code>sitemap.xml</code>、<code>llms.txt</code>、
+      <code>llms-full.txt</code> 也会一并读取。适合放在 pre-commit 或构建后检查里。
+    </p>
+    <pre><code>aeolint check ./dist</code></pre>
+
+    <h3>三种 preset</h3>
+    <div class="table-wrap">
+      <table class="rules">
+        <thead>
+          <tr>
+            <th scope="col">Preset</th>
+            <th scope="col">跑哪些规则</th>
+            <th scope="col">什么时候用</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>recommended</code>（默认）</td><td>SEO + AEO/GEO</td><td>你想看全貌。</td></tr>
+          <tr><td><code>seo</code></td><td>只跑 SEO</td><td>你只关心传统搜索排名。</td></tr>
+          <tr><td><code>aeo</code></td><td>只跑 AEO/GEO</td><td>你专门在优化 AI 答案引擎里的表现。</td></tr>
+          <tr><td><code>geo</code></td><td><code>aeo</code> 的别名</td><td>和 <code>aeo</code> 一样，只是为了好搜。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <pre><code>aeolint check https://example.com --preset aeo
+aeolint check https://example.com --preset seo</code></pre>
+
+    <h3>JSON 输出，给 CI 和 AI agent 用</h3>
+    <p class="section-lede">
+      <code>--json</code> 输出结构稳定的报告。配合 <code>--fail-under</code> 接进流水线，
+      或者直接喂给会读 JSON 的 agent。
+    </p>
+    <pre><code>aeolint check https://example.com --json
+aeolint check ./dist --json --fail-under 80</code></pre>
+    <p class="section-lede">
+      退出码 <code>0</code> 表示没有 Error（且分数达到了 <code>fail-under</code>）；
+      <code>1</code> 表示有 Error 级命中或分数低于阈值；<code>2</code> 表示命令本身跑不起来。
+    </p>
+
+    <h3>其他命令与选项</h3>
+    <div class="table-wrap">
+      <table class="rules">
+        <thead>
+          <tr><th scope="col">参数</th><th scope="col">说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>--preset &lt;recommended|seo|aeo|geo&gt;</code></td><td>选择规则集，默认 <code>recommended</code>。</td></tr>
+          <tr><td><code>--json</code></td><td>输出机器可读的 JSON 报告。</td></tr>
+          <tr><td><code>--config &lt;path&gt;</code></td><td>指定 <code>aeolint.config.json</code>。</td></tr>
+          <tr><td><code>--fail-under &lt;score&gt;</code></td><td>分数低于该值时以退出码 1 结束。</td></tr>
+          <tr><td><code>aeolint init</code></td><td>生成一份初始的 <code>aeolint.config.json</code>。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="output">
+  <div class="wrap">
+    <h2>输出示例</h2>
+    <p class="section-lede">
+      这是真的跑了一次 <code>aeolint check https://example.com</code> 的结果。
+      每条命中都带规则 ID、问题是什么、可以直接抄的修法，以及问题出在哪。
+    </p>
+    <pre><code>AEOLint — The all-in-one linter for SEO, AEO, and GEO
+Target: https://example.com
+Preset: recommended
+HTTP status: 200
+
+Score: 58/100 (grade F)  [#################.............]
+Errors: 3  Warnings: 5  Infos: 3
+
+Error (3):
+---------
+  [seo/description-missing] The page has no meta description.
+      fix: Add a &lt;meta name=&quot;description&quot;&gt; of 50-160 characters.
+      | &lt;meta name=&quot;description&quot; content=&quot;A concise 50-160 character summary of this page.&quot;&gt;
+      at: head &gt; meta[name=description]
+
+  [seo/h1-missing] The page has no &lt;h1&gt; element.
+      fix: Add exactly one &lt;h1&gt; that states the page's main subject.
+      | &lt;h1&gt;What is AEO (Answer Engine Optimization)?&lt;/h1&gt;
+      at: body &gt; h1
+
+  [seo/canonical-missing] The page has no &lt;link rel=&quot;canonical&quot;&gt; element.
+      fix: Add an absolute canonical URL pointing at this page.
+      | &lt;link rel=&quot;canonical&quot; href=&quot;https://example.com/page&quot;&gt;
+      at: head &gt; link[rel=canonical]
+
+Warning (5):
+-----------
+  [seo/robots-missing] robots.txt could not be fetched, or the response was not a robots.txt.
+      fix: Publish a robots.txt at the site root so crawlers know what to fetch.
+      | User-agent: *
+      | Allow: /
+      | 
+      | Sitemap: https://example.com/sitemap.xml
+      at: /robots.txt
+
+  [seo/sitemap-missing] sitemap.xml could not be fetched, or the response was not a sitemap.
+      fix: Publish a sitemap.xml listing the important pages of the site.
+      | &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+      | &lt;urlset xmlns=&quot;http://www.sitemaps.org/schemas/sitemap/0.9&quot;&gt;
+      |   &lt;url&gt;&lt;loc&gt;https://example.com/&lt;/loc&gt;&lt;/url&gt;
+      | &lt;/urlset&gt;
+      at: /sitemap.xml
+
+  [seo/opengraph-missing] Missing OpenGraph meta tag(s): og:title, og:description, og:image.
+      fix: Add all three OpenGraph tags so social and AI previews render correctly.
+      | &lt;meta property=&quot;og:title&quot; content=&quot;...&quot;&gt;
+      | &lt;meta property=&quot;og:description&quot; content=&quot;...&quot;&gt;
+      | &lt;meta property=&quot;og:image&quot; content=&quot;https://example.com/og.png&quot;&gt;
+      at: head &gt; meta[property^=og:]
+
+  [aeo/ai-crawlers-robots-missing] robots.txt is not available, so AI crawler access cannot be verified.
+      fix: Publish a robots.txt that explicitly allows AI crawlers.
+      | User-agent: OAI-SearchBot
+      | Allow: /
+      | 
+      | User-agent: Claude-SearchBot
+      | Allow: /
+      | 
+      | User-agent: PerplexityBot
+      | Allow: /
+      | 
+      | User-agent: GPTBot
+      | Allow: /
+      | 
+      | User-agent: ClaudeBot
+      | Allow: /
+      | 
+      | User-agent: Google-Extended
+      | Allow: /
+      | 
+      at: /robots.txt
+
+  [aeo/jsonld-missing] No JSON-LD structured data found.
+      fix: Add a JSON-LD block so answer engines can classify and quote the page.
+      | &lt;script type=&quot;application/ld+json&quot;&gt;
+      | {
+      |   &quot;@context&quot;: &quot;https://schema.org&quot;,
+      |   &quot;@type&quot;: &quot;FAQPage&quot;,
+      |   &quot;mainEntity&quot;: []
+      | }
+      | &lt;/script&gt;
+      at: head &gt; script[type=&quot;application/ld+json&quot;]
+
+Info (3):
+--------
+  [aeo/llms-txt-missing] /llms.txt is missing.
+      fix: Optional: publish an /llms.txt that gives AI agents a curated map of your site.
+      | # AEOLint
+      | 
+      | &gt; The all-in-one linter for SEO, AEO, and GEO.
+      | 
+      | ## Docs
+      | - [Getting started](https://example.com/docs/start): how to install and run AEOLint.
+      at: /llms.txt
+
+  [aeo/question-headings-missing] The page has no headings to frame answers with.
+      fix: Add headings that phrase the reader's question, e.g. `What is ...?`.
+      at: body headings
+
+  [aeo/tldr-missing] The first paragraph does not lead with a direct answer.
+      fix: Start the content with the conclusion (or a `TL;DR:` line) before the details.
+      | &lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; AEOLint checks SEO, AEO and GEO in one pass.&lt;/p&gt;
+      at: body &gt; p</code></pre>
+
+    <h3>给 CI 和 agent 的 JSON</h3>
+    <pre><code>{
+  &quot;version&quot;: &quot;0.1.0&quot;,
+  &quot;target&quot;: &quot;https://example.com&quot;,
+  &quot;preset&quot;: &quot;recommended&quot;,
+  &quot;score&quot;: 58,
+  &quot;grade&quot;: &quot;F&quot;,
+  &quot;summary&quot;: {
+    &quot;errors&quot;: 3,
+    &quot;warnings&quot;: 5,
+    &quot;infos&quot;: 3,
+    &quot;total&quot;: 11
+  },
+  &quot;response&quot;: {
+    &quot;status&quot;: 200,
+    &quot;headers&quot;: {
+      &quot;age&quot;: &quot;3&quot;,
+      &quot;allow&quot;: &quot;GET, HEAD&quot;,
+      &quot;alt-svc&quot;: &quot;h3=\&quot;:443\&quot;; ma=86400&quot;,
+      &quot;cf-cache-status&quot;: &quot;HIT&quot;,
+      &quot;cf-ray&quot;: &quot;a6a2c81a9910dc9e-FRA&quot;,
+      &quot;connection&quot;: &quot;keep-alive&quot;,
+      &quot;content-encoding&quot;: &quot;br&quot;,
+      &quot;content-type&quot;: &quot;text/html; charset=utf-8&quot;,
+      &quot;date&quot;: &quot;Tue, 15 Dec 2026 04:42:26 GMT&quot;,
+      &quot;last-modified&quot;: &quot;Thu, 10 Dec 2026 21:00:20 GMT&quot;,
+      &quot;server&quot;: &quot;cloudflare&quot;,
+      &quot;transfer-encoding&quot;: &quot;chunked&quot;
+    }
+  },
+  &quot;findings&quot;: [
+    {
+      &quot;rule_id&quot;: &quot;seo/description-missing&quot;,
+      &quot;rule_family&quot;: &quot;seo&quot;,
+      &quot;severity&quot;: &quot;error&quot;,
+      &quot;message&quot;: &quot;The page has no meta description.&quot;,
+      &quot;suggestion&quot;: &quot;Add a &lt;meta name=\&quot;description\&quot;&gt; of 50-160 characters.&quot;,
+      &quot;example&quot;: &quot;&lt;meta name=\&quot;description\&quot; content=\&quot;A concise 50-160 character summary of this page.\&quot;&gt;&quot;,
+      &quot;location&quot;: &quot;head &gt; meta[name=description]&quot;
+    },
+    {
+      &quot;rule_id&quot;: &quot;seo/h1-missing&quot;,
+      &quot;rule_family&quot;: &quot;seo&quot;,
+      &quot;severity&quot;: &quot;error&quot;,
+      &quot;message&quot;: &quot;The page has no &lt;h1&gt; element.&quot;,
+      &quot;suggestion&quot;: &quot;Add exactly one &lt;h1&gt; that states the page's main subject.&quot;,
+      &quot;example&quot;: &quot;&lt;h1&gt;What is AEO (Answer Engine Optimization)?&lt;/h1&gt;&quot;,
+      &quot;location&quot;: &quot;body &gt; h1&quot;
+    },
+    {
+      &quot;rule_id&quot;: &quot;seo/canonical-missing&quot;,
+      &quot;rule_family&quot;: &quot;seo&quot;,
+      &quot;severity&quot;: &quot;error&quot;,
+      &quot;message&quot;: &quot;The page has no &lt;link rel=\&quot;canonical\&quot;&gt; element.&quot;,
+      &quot;suggestion&quot;: &quot;Add an absolute canonical URL pointing at this page.&quot;,
+      &quot;example&quot;: &quot;&lt;link rel=\&quot;canonical\&quot; href=\&quot;https://example.com/page\&quot;&gt;&quot;,
+      &quot;location&quot;: &quot;head &gt; link[rel=canonical]&quot;
+    },
+    {
+      &quot;rule_id&quot;: &quot;seo/robots-missing&quot;,
+      &quot;rule_family&quot;: &quot;seo&quot;,
+      &quot;severity&quot;: &quot;warning&quot;,
+      &quot;message&quot;: &quot;robots.txt could not be fetched, or the response was not a robots.txt.&quot;,
+      &quot;suggestion&quot;: &quot;Publish a robots.txt at the site root so crawlers know what to fetch.&quot;,
+      &quot;example&quot;: &quot;User-agent: *\nAllow: /\n\nSitemap: https://example.com/sitemap.xml&quot;,
+      &quot;location&quot;: &quot;/robots.txt&quot;
+    },
+    {
+      &quot;rule_id&quot;: &quot;seo/sitemap-missing&quot;,
+      &quot;rule_family&quot;: &quot;seo&quot;,
+      &quot;severity&quot;: &quot;warning&quot;,
+      &quot;message&quot;: &quot;sitemap.xml could not be fetched, or the response was not a sitemap.&quot;,
+      &quot;suggestion&quot;: &quot;Publish a sitemap.xml listing the important pages of the site.&quot;,
+      &quot;example&quot;: &quot;&lt;?xml version=\&quot;1.0\&quot; encoding=\&quot;UTF-8\&quot;?&gt;\n&lt;urlset xmlns=\&quot;http://www.sitemaps.org/schemas/sitemap/0.9\&quot;&gt;\n  &lt;url&gt;&lt;loc&gt;https://example.com/&lt;/loc&gt;&lt;/url&gt;\n&lt;/urlset&gt;&quot;,
+      &quot;location&quot;: &quot;/sitemap.xml&quot;
+    },
+    {
+      &quot;rule_id&quot;: &quot;seo/opengraph-missing&quot;,
+      &quot;rule_family&quot;: &quot;seo&quot;,
+      &quot;severity&quot;: &quot;warning&quot;,
+      &quot;message&quot;: &quot;Missing OpenGraph meta tag(s): og:title, og:description, og:image.&quot;,
+      &quot;suggestion&quot;: &quot;Add all three OpenGraph tags so social and AI previews render correctly.&quot;,
+      &quot;example&quot;: &quot;&lt;meta property=\&quot;og:title\&quot; content=\&quot;...\&quot;&gt;\n&lt;meta property=\&quot;og:description\&quot; content=\&quot;...\&quot;&gt;\n&lt;meta property=\&quot;og:image\&quot; content=\&quot;https://example.com/og.png\&quot;&gt;&quot;,
+      &quot;location&quot;: &quot;head &gt; meta[property^=og:]&quot;
+    },
+    {
+      &quot;rule_id&quot;: &quot;aeo/ai-crawlers-robots-missing&quot;,
+      &quot;rule_family&quot;: &quot;aeo&quot;,
+      &quot;severity&quot;: &quot;warning&quot;,
+      &quot;message&quot;: &quot;robots.txt is not available, so AI crawler access cannot be verified.&quot;,
+      &quot;suggestion&quot;: &quot;Publish a robots.txt that explicitly allows AI crawlers.&quot;,
+      &quot;example&quot;: &quot;User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n&quot;,
+      &quot;location&quot;: &quot;/robots.txt&quot;
+    },
+    {
+      &quot;rule_id&quot;: &quot;aeo/jsonld-missing&quot;,
+      &quot;rule_family&quot;: &quot;aeo&quot;,
+      &quot;severity&quot;: &quot;warning&quot;,
+      &quot;message&quot;: &quot;No JSON-LD structured data found.&quot;,
+      &quot;suggestion&quot;: &quot;Add a JSON-LD block so answer engines can classify and quote the page.&quot;,
+      &quot;example&quot;: &quot;&lt;script type=\&quot;application/ld+json\&quot;&gt;\n{\n  \&quot;@context\&quot;: \&quot;https://schema.org\&quot;,\n  \&quot;@type\&quot;: \&quot;FAQPage\&quot;,\n  \&quot;mainEntity\&quot;: []\n}\n&lt;/script&gt;&quot;,
+      &quot;location&quot;: &quot;head &gt; script[type=\&quot;application/ld+json\&quot;]&quot;
+    },
+    {
+      &quot;rule_id&quot;: &quot;aeo/llms-txt-missing&quot;,
+      &quot;rule_family&quot;: &quot;aeo&quot;,
+      &quot;severity&quot;: &quot;info&quot;,
+      &quot;message&quot;: &quot;/llms.txt is missing.&quot;,
+      &quot;suggestion&quot;: &quot;Optional: publish an /llms.txt that gives AI agents a curated map of your site.&quot;,
+      &quot;example&quot;: &quot;# AEOLint\n\n&gt; The all-in-one linter for SEO, AEO, and GEO.\n\n## Docs\n- [Getting started](https://example.com/docs/start): how to install and run AEOLint.&quot;,
+      &quot;location&quot;: &quot;/llms.txt&quot;
+    },
+    {
+      &quot;rule_id&quot;: &quot;aeo/question-headings-missing&quot;,
+      &quot;rule_family&quot;: &quot;aeo&quot;,
+      &quot;severity&quot;: &quot;info&quot;,
+      &quot;message&quot;: &quot;The page has no headings to frame answers with.&quot;,
+      &quot;suggestion&quot;: &quot;Add headings that phrase the reader's question, e.g. `What is ...?`.&quot;,
+      &quot;location&quot;: &quot;body headings&quot;
+    },
+    {
+      &quot;rule_id&quot;: &quot;aeo/tldr-missing&quot;,
+      &quot;rule_family&quot;: &quot;aeo&quot;,
+      &quot;severity&quot;: &quot;info&quot;,
+      &quot;message&quot;: &quot;The first paragraph does not lead with a direct answer.&quot;,
+      &quot;suggestion&quot;: &quot;Start the content with the conclusion (or a `TL;DR:` line) before the details.&quot;,
+      &quot;example&quot;: &quot;&lt;p&gt;&lt;strong&gt;TL;DR:&lt;/strong&gt; AEOLint checks SEO, AEO and GEO in one pass.&lt;/p&gt;&quot;,
+      &quot;location&quot;: &quot;body &gt; p&quot;
+    }
+  ]
+}</code></pre>
+
+    <h3>评分算法</h3>
+    <p class="section-lede">
+      每条 Error 扣 8 分（累计最多扣 60），每条 Warning 扣 3 分（最多扣 25），
+      每条 Info 扣 1 分（最多扣 10）。A 是 90–100 分，B 是 80–89，C 是 70–79，
+      D 是 60–69，60 以下是 F。
+    </p>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <h2>31 条规则全清单</h2>
+    <p class="section-lede">
+      16 条 SEO 技术规则，15 条 AEO/GEO 规则。这份清单直接由
+      规则引擎生成，不会和 CLI 实际检查的内容对不上。
+    </p>
+
+    <h3 class="rule-group">SEO —— 技术地基</h3>
+    <div class="table-wrap">
+      <table class="rules">
+        <caption class="sr-only">SEO 规则</caption>
+        <thead>
+          <tr><th scope="col">规则 ID</th><th scope="col">级别</th><th scope="col">检查什么</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code class="rid">seo/title-missing</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>页面存在 &lt;title&gt; 元素。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/title-length</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>标题长度在 10-60 字符之间。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/description-missing</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>页面存在 meta description。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/description-length</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>描述长度在 50-160 字符之间。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/h1-missing</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>页面存在 &lt;h1&gt;。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/h1-multiple</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>页面有且仅有一个 &lt;h1&gt;。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/heading-order</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>标题层级不跳级（不会从 h1 直接跳到 h3）。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/canonical-missing</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>存在 canonical link。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/canonical-invalid</code></td>
+            <td><span class="sev sev-error">错误 / 警告</span></td>
+            <td>canonical URL 存在且为绝对地址（空 href 判 Error，相对地址判 Warning）。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/robots-missing</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>robots.txt 可访问，且看起来确实是 robots.txt。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/sitemap-missing</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>sitemap.xml 可访问，且看起来确实是站点地图。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/x-robots-tag</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>X-Robots-Tag 响应头没有 noindex / nofollow。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/link-canonical-conflict</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>Link: rel=canonical 响应头与页面内 canonical 一致。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/http-status</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>最终响应状态码是 2xx。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/img-alt-missing</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>每个 &lt;img&gt; 都有 alt 属性。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/opengraph-missing</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>og:title、og:description、og:image 三者齐全。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="rule-group">AEO / GEO —— AI 时代的增量</h3>
+    <div class="table-wrap">
+      <table class="rules">
+        <caption class="sr-only">AEO 与 GEO 规则</caption>
+        <thead>
+          <tr><th scope="col">规则 ID</th><th scope="col">级别</th><th scope="col">检查什么</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code class="rid">aeo/ai-crawler-blocked</code></td>
+            <td><span class="sev sev-error">错误 / 警告</span></td>
+            <td>robots.txt 没有屏蔽 AI 爬虫（屏蔽检索型判 Error，屏蔽训练型判 Warning）。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/ai-crawler-not-allowed</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>AI 爬虫有显式的 User-agent 分组。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/ai-crawlers-robots-missing</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>存在 robots.txt，爬虫准入情况才谈得上可验证。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-txt-missing</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>站点根目录存在 /llms.txt（可选项，仅供参考）。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-txt-empty</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>/llms.txt 不是空的。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-txt-title-missing</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>/llms.txt 有 H1 标题。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-txt-summary-missing</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>/llms.txt 有 blockquote 摘要。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-txt-links-missing</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>/llms.txt 链接到了关键页面。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-txt-link-format</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>链接使用 `- [Title](url): description` 格式。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/jsonld-missing</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>存在 JSON-LD 结构化数据。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/jsonld-invalid</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>JSON-LD 块是语法合法的 JSON。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/jsonld-type-suboptimal</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>使用了高价值类型（FAQPage、HowTo、Article、Organization）。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/content-thin</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>正文有足够的服务端渲染文本，供爬虫读取。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/question-headings-missing</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>标题以 What / How / Why 疑问句形式撰写。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/tldr-missing</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>首段以结论开头。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="rule-group">按关注点分组</h3>
+        <h3 class="rule-group">页面元信息</h3>
+        <div class="table-wrap">
+          <table class="rules">
+            <caption class="sr-only">页面元信息</caption>
+            <thead>
+              <tr>
+                <th scope="col">规则 ID</th>
+                <th scope="col">级别</th>
+                <th scope="col">检查什么</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><code class="rid">seo/title-missing</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>页面存在 &lt;title&gt; 元素。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/title-length</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>标题长度在 10-60 字符之间。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/description-missing</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>页面存在 meta description。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/description-length</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>描述长度在 50-160 字符之间。</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="rule-group">标题与内容结构</h3>
+        <div class="table-wrap">
+          <table class="rules">
+            <caption class="sr-only">标题与内容结构</caption>
+            <thead>
+              <tr>
+                <th scope="col">规则 ID</th>
+                <th scope="col">级别</th>
+                <th scope="col">检查什么</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><code class="rid">seo/h1-missing</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>页面存在 &lt;h1&gt;。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/h1-multiple</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>页面有且仅有一个 &lt;h1&gt;。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/heading-order</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>标题层级不跳级（不会从 h1 直接跳到 h3）。</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="rule-group">Canonical 与收录</h3>
+        <div class="table-wrap">
+          <table class="rules">
+            <caption class="sr-only">Canonical 与收录</caption>
+            <thead>
+              <tr>
+                <th scope="col">规则 ID</th>
+                <th scope="col">级别</th>
+                <th scope="col">检查什么</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><code class="rid">seo/canonical-missing</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>存在 canonical link。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/canonical-invalid</code></td>
+            <td><span class="sev sev-error">错误 / 警告</span></td>
+            <td>canonical URL 存在且为绝对地址（空 href 判 Error，相对地址判 Warning）。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/robots-missing</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>robots.txt 可访问，且看起来确实是 robots.txt。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/sitemap-missing</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>sitemap.xml 可访问，且看起来确实是站点地图。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/x-robots-tag</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>X-Robots-Tag 响应头没有 noindex / nofollow。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/link-canonical-conflict</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>Link: rel=canonical 响应头与页面内 canonical 一致。</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="rule-group">HTTP 与交付</h3>
+        <div class="table-wrap">
+          <table class="rules">
+            <caption class="sr-only">HTTP 与交付</caption>
+            <thead>
+              <tr>
+                <th scope="col">规则 ID</th>
+                <th scope="col">级别</th>
+                <th scope="col">检查什么</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><code class="rid">seo/http-status</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>最终响应状态码是 2xx。</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="rule-group">媒体与分享</h3>
+        <div class="table-wrap">
+          <table class="rules">
+            <caption class="sr-only">媒体与分享</caption>
+            <thead>
+              <tr>
+                <th scope="col">规则 ID</th>
+                <th scope="col">级别</th>
+                <th scope="col">检查什么</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><code class="rid">seo/img-alt-missing</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>每个 &lt;img&gt; 都有 alt 属性。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/opengraph-missing</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>og:title、og:description、og:image 三者齐全。</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="rule-group">AI 爬虫准入</h3>
+        <div class="table-wrap">
+          <table class="rules">
+            <caption class="sr-only">AI 爬虫准入</caption>
+            <thead>
+              <tr>
+                <th scope="col">规则 ID</th>
+                <th scope="col">级别</th>
+                <th scope="col">检查什么</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><code class="rid">aeo/ai-crawler-blocked</code></td>
+            <td><span class="sev sev-error">错误 / 警告</span></td>
+            <td>robots.txt 没有屏蔽 AI 爬虫（屏蔽检索型判 Error，屏蔽训练型判 Warning）。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/ai-crawler-not-allowed</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>AI 爬虫有显式的 User-agent 分组。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/ai-crawlers-robots-missing</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>存在 robots.txt，爬虫准入情况才谈得上可验证。</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="rule-group">llms.txt</h3>
+        <div class="table-wrap">
+          <table class="rules">
+            <caption class="sr-only">llms.txt</caption>
+            <thead>
+              <tr>
+                <th scope="col">规则 ID</th>
+                <th scope="col">级别</th>
+                <th scope="col">检查什么</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><code class="rid">aeo/llms-txt-missing</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>站点根目录存在 /llms.txt（可选项，仅供参考）。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-txt-empty</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>/llms.txt 不是空的。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-txt-title-missing</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>/llms.txt 有 H1 标题。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-txt-summary-missing</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>/llms.txt 有 blockquote 摘要。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-txt-links-missing</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>/llms.txt 链接到了关键页面。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-txt-link-format</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>链接使用 `- [Title](url): description` 格式。</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="rule-group">结构化数据</h3>
+        <div class="table-wrap">
+          <table class="rules">
+            <caption class="sr-only">结构化数据</caption>
+            <thead>
+              <tr>
+                <th scope="col">规则 ID</th>
+                <th scope="col">级别</th>
+                <th scope="col">检查什么</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><code class="rid">aeo/jsonld-missing</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>存在 JSON-LD 结构化数据。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/jsonld-invalid</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>JSON-LD 块是语法合法的 JSON。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/jsonld-type-suboptimal</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>使用了高价值类型（FAQPage、HowTo、Article、Organization）。</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="rule-group">答案引擎就绪度</h3>
+        <div class="table-wrap">
+          <table class="rules">
+            <caption class="sr-only">答案引擎就绪度</caption>
+            <thead>
+              <tr>
+                <th scope="col">规则 ID</th>
+                <th scope="col">级别</th>
+                <th scope="col">检查什么</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><code class="rid">aeo/content-thin</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>正文有足够的服务端渲染文本，供爬虫读取。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/question-headings-missing</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>标题以 What / How / Why 疑问句形式撰写。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/tldr-missing</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>首段以结论开头。</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>常见问题</h2>
+    <dl class="faq">
+      <dt>AEO 是什么？</dt>
+      <dd>AEO 即 Answer Engine Optimization（答案引擎优化），指让 ChatGPT Search、
+      Perplexity、Google AI Overviews 这类答案引擎能够抓取、解析并引用你的页面。
+      它和 SEO 共享大部分底层要求，但额外考察爬虫准入、结构化数据，以及你的正文
+      是否能直接回答一个问题。</dd>
+
+      <dt>GEO 和 AEO 有什么区别？</dt>
+      <dd>GEO 即 Generative Engine Optimization（生成式引擎优化），是同一份内容被衡量
+      “生成式引擎能不能抽取与引用”的程度。在 AEOLint 里两者属于同一族规则，一起检查；
+      <code>--preset geo</code> 就是 <code>--preset aeo</code> 的别名。</dd>
+
+      <dt>我的网站真的需要 llms.txt 吗？</dt>
+      <dd>有帮助，但不是必须，AEOLint 也是这么判定的 —— 缺 <code>/llms.txt</code>
+      只算提示级（Info），永远不是错误。想要就给 AI agent 一份精选站点地图；
+      但别以为有了它就会被引用。</dd>
+
+      <dt>AI 爬虫那条规则会逼我开放内容给模型训练吗？</dt>
+      <dd>不会，这正是区分两类的意义。屏蔽 <code>GPTBot</code>、<code>ClaudeBot</code>、
+      <code>Google-Extended</code>、<code>CCBot</code>、<code>Bytespider</code>
+      这些训练型爬虫只判 Warning，因为那是合理的选择。而屏蔽
+      <code>OAI-SearchBot</code>、<code>Claude-SearchBot</code>、<code>PerplexityBot</code>
+      这些负责抓取并引用的检索型爬虫会判 Error —— 那等于把自己踢出 AI 答案。</dd>
+
+      <dt>AEOLint 收费吗？</dt>
+      <dd>不收费。AEOLint 免费且开源，许可证是 MIT OR Apache-2.0。Web app 和 CLI 都是
+      0 元，无需账号、无需 API key、没有次数限制。</dd>
+
+      <dt>它是外部体检还是读源码？</dt>
+      <dd>两种都行。<code>aeolint check https://example.com</code> 会抓取页面，并在同一
+      域名下探测 <code>/robots.txt</code>、<code>/sitemap.xml</code>、<code>llms.txt</code>、
+      <code>llms-full.txt</code>。<code>aeolint check ./dist</code> 则读本地构建目录，
+      适合在 CI 里部署前跑。</dd>
+
+      <dt>“检测我的网站 SEO”最后给出的分数是怎么算的？</dt>
+      <dd>一个 0–100 的分数加一个字母等级，由全部命中推导：每条 Error 扣 8 分
+      （最多扣 60），每条 Warning 扣 3 分（最多扣 25），每条 Info 扣 1 分（最多扣 10）。</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="links">
+  <div class="wrap">
+    <h2>相关链接</h2>
+    <p class="section-lede">
+      全部开源可查 —— 规则引擎是一个独立、有文档的包，你可以直接读它的源码。
+    </p>
+    <div class="linkrow">
+      <a href="https://github.com/aeolint/aeolint">Rust CLI（GitHub）<span>aeolint/aeolint</span></a>
+      <a href="https://github.com/aeolint/cli">Node CLI（GitHub）<span>aeolint/cli</span></a>
+      <a href="https://crates.io/crates/aeolint">crates.io<span>aeolint</span></a>
+      <a href="https://www.npmjs.com/package/aeolint">npm<span>aeolint</span></a>
+      <a href="https://github.com/aeolint/sdk">引擎 SDK（GitHub）<span>aeolint/sdk</span></a>
+      <a href="https://www.npmjs.com/package/@aeolint/core">npm<span>@aeolint/core</span></a>
+      <a href="https://www.x-cmd.com/aeolint/">在线检测<span>输入网址出分数</span></a>
+      <a href="https://aeolint.dev">文档<span>aeolint.dev</span></a>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://www.x-cmd.com/aeolint/">现在就检测你的网站 →</a>
+      <a class="btn btn-secondary" href="#install">改用 CLI</a>
+    </div>
+    <p class="cta-note">免费开源 · MIT OR Apache-2.0 · 31 条规则</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>AEOLint</strong> —— SEO、AEO 与 GEO 的一体化检查器。<br />
+      让你的网站同时面对 Google、ChatGPT 与 Perplexity。</p>
+      <p>免费开源 · MIT OR Apache-2.0</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://aeolint.github.io/" hreflang="en">English</a>
+      <a href="https://aeolint.github.io/zh/">中文</a>
+      <a href="https://github.com/aeolint/aeolint">GitHub</a>
+      <a href="https://crates.io/crates/aeolint">crates.io</a>
+      <a href="https://www.npmjs.com/package/aeolint">npm</a>
+      <a href="https://www.npmjs.com/package/@aeolint/core">SDK</a>
+      <a href="https://www.x-cmd.com/aeolint/">在线检测</a>
+      <a href="https://aeolint.github.io/llms.txt">llms.txt</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

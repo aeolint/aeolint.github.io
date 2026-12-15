@@ -1,0 +1,37 @@
+# AEOLint — https://aeolint.github.io
+#
+# The whole point of AEOLint is that AI answer engines should be able to
+# crawl and cite a site. So the AI crawlers are explicitly allowed here.
+# The search-citation bots fetch pages to quote them in answers; the
+# training bots are allowed too, because this site is documentation and
+# there is nothing to protect.
+
+User-agent: *
+Allow: /
+
+# --- Search-citation AI crawlers (fetch pages to quote them in answers) ---
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+Sitemap: https://aeolint.github.io/sitemap.xml

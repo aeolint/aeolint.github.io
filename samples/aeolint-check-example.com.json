@@ -1,0 +1,130 @@
+{
+  "version": "0.1.0",
+  "target": "https://example.com",
+  "preset": "recommended",
+  "score": 58,
+  "grade": "F",
+  "summary": {
+    "errors": 3,
+    "warnings": 5,
+    "infos": 3,
+    "total": 11
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "age": "3",
+      "allow": "GET, HEAD",
+      "alt-svc": "h3=\":443\"; ma=86400",
+      "cf-cache-status": "HIT",
+      "cf-ray": "a6a2c81a9910dc9e-FRA",
+      "connection": "keep-alive",
+      "content-encoding": "br",
+      "content-type": "text/html; charset=utf-8",
+      "date": "Tue, 15 Dec 2026 04:42:26 GMT",
+      "last-modified": "Thu, 10 Dec 2026 21:00:20 GMT",
+      "server": "cloudflare",
+      "transfer-encoding": "chunked"
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "seo/description-missing",
+      "rule_family": "seo",
+      "severity": "error",
+      "message": "The page has no meta description.",
+      "suggestion": "Add a <meta name=\"description\"> of 50-160 characters.",
+      "example": "<meta name=\"description\" content=\"A concise 50-160 character summary of this page.\">",
+      "location": "head > meta[name=description]"
+    },
+    {
+      "rule_id": "seo/h1-missing",
+      "rule_family": "seo",
+      "severity": "error",
+      "message": "The page has no <h1> element.",
+      "suggestion": "Add exactly one <h1> that states the page's main subject.",
+      "example": "<h1>What is AEO (Answer Engine Optimization)?</h1>",
+      "location": "body > h1"
+    },
+    {
+      "rule_id": "seo/canonical-missing",
+      "rule_family": "seo",
+      "severity": "error",
+      "message": "The page has no <link rel=\"canonical\"> element.",
+      "suggestion": "Add an absolute canonical URL pointing at this page.",
+      "example": "<link rel=\"canonical\" href=\"https://example.com/page\">",
+      "location": "head > link[rel=canonical]"
+    },
+    {
+      "rule_id": "seo/robots-missing",
+      "rule_family": "seo",
+      "severity": "warning",
+      "message": "robots.txt could not be fetched, or the response was not a robots.txt.",
+      "suggestion": "Publish a robots.txt at the site root so crawlers know what to fetch.",
+      "example": "User-agent: *\nAllow: /\n\nSitemap: https://example.com/sitemap.xml",
+      "location": "/robots.txt"
+    },
+    {
+      "rule_id": "seo/sitemap-missing",
+      "rule_family": "seo",
+      "severity": "warning",
+      "message": "sitemap.xml could not be fetched, or the response was not a sitemap.",
+      "suggestion": "Publish a sitemap.xml listing the important pages of the site.",
+      "example": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://example.com/</loc></url>\n</urlset>",
+      "location": "/sitemap.xml"
+    },
+    {
+      "rule_id": "seo/opengraph-missing",
+      "rule_family": "seo",
+      "severity": "warning",
+      "message": "Missing OpenGraph meta tag(s): og:title, og:description, og:image.",
+      "suggestion": "Add all three OpenGraph tags so social and AI previews render correctly.",
+      "example": "<meta property=\"og:title\" content=\"...\">\n<meta property=\"og:description\" content=\"...\">\n<meta property=\"og:image\" content=\"https://example.com/og.png\">",
+      "location": "head > meta[property^=og:]"
+    },
+    {
+      "rule_id": "aeo/ai-crawlers-robots-missing",
+      "rule_family": "aeo",
+      "severity": "warning",
+      "message": "robots.txt is not available, so AI crawler access cannot be verified.",
+      "suggestion": "Publish a robots.txt that explicitly allows AI crawlers.",
+      "example": "User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n",
+      "location": "/robots.txt"
+    },
+    {
+      "rule_id": "aeo/jsonld-missing",
+      "rule_family": "aeo",
+      "severity": "warning",
+      "message": "No JSON-LD structured data found.",
+      "suggestion": "Add a JSON-LD block so answer engines can classify and quote the page.",
+      "example": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": []\n}\n</script>",
+      "location": "head > script[type=\"application/ld+json\"]"
+    },
+    {
+      "rule_id": "aeo/llms-txt-missing",
+      "rule_family": "aeo",
+      "severity": "info",
+      "message": "/llms.txt is missing.",
+      "suggestion": "Optional: publish an /llms.txt that gives AI agents a curated map of your site.",
+      "example": "# AEOLint\n\n> The all-in-one linter for SEO, AEO, and GEO.\n\n## Docs\n- [Getting started](https://example.com/docs/start): how to install and run AEOLint.",
+      "location": "/llms.txt"
+    },
+    {
+      "rule_id": "aeo/question-headings-missing",
+      "rule_family": "aeo",
+      "severity": "info",
+      "message": "The page has no headings to frame answers with.",
+      "suggestion": "Add headings that phrase the reader's question, e.g. `What is ...?`.",
+      "location": "body headings"
+    },
+    {
+      "rule_id": "aeo/tldr-missing",
+      "rule_family": "aeo",
+      "severity": "info",
+      "message": "The first paragraph does not lead with a direct answer.",
+      "suggestion": "Start the content with the conclusion (or a `TL;DR:` line) before the details.",
+      "example": "<p><strong>TL;DR:</strong> AEOLint checks SEO, AEO and GEO in one pass.</p>",
+      "location": "body > p"
+    }
+  ]
+}

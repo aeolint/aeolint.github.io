@@ -1,0 +1,40 @@
+# AEOLint
+
+> AEOLint is the all-in-one linter for SEO, AEO, and GEO. It audits a website for Google, ChatGPT, and Perplexity in one pass: 16 technical SEO rules plus 15 AEO/GEO rules covering AI crawler access, llms.txt, JSON-LD structured data and answer-engine readiness. Free and open source (MIT OR Apache-2.0).
+
+## Get started
+
+- [Online web app — enter a URL, get a score and a per-rule report](https://www.x-cmd.com/aeolint/): no account needed.
+- [English landing page](https://aeolint.github.io/): the full rule catalog, install instructions and sample output.
+- [中文版](https://aeolint.github.io/zh/): 同样的内容，中文语境下写的文案。
+
+## Install
+
+- [Rust CLI on crates.io](https://crates.io/crates/aeolint): `cargo install aeolint`
+- [Node CLI on npm](https://www.npmjs.com/package/aeolint): `npx aeolint check https://example.com`
+
+## Usage
+
+- [Audit a live URL](https://github.com/aeolint/cli#usage): `aeolint check https://example.com`
+- [Audit a local static build](https://github.com/aeolint/cli#usage): `aeolint check ./dist`
+- [Presets](https://github.com/aeolint/cli#presets): `recommended` (SEO + AEO/GEO, the default), `seo` (SEO only), `aeo` (AEO/GEO only), `geo` (alias of `aeo`).
+- [JSON output for CI and AI agents](https://github.com/aeolint/cli#json-output): `aeolint check https://example.com --json`
+- [CI gate](https://github.com/aeolint/cli#usage): `aeolint check ./dist --json --fail-under 80`
+
+## Rules
+
+- [The 31 rules, in full](https://aeolint.github.io/#rules): every rule id, its severity and what it checks.
+- [Rust CLI repository](https://github.com/aeolint/aeolint): the rule table lives in the README.
+- [TypeScript rule engine SDK](https://github.com/aeolint/sdk): the `RULES` registry the CLI, the webapp worker and the MCP server all share.
+
+## Project
+
+- [Rust CLI](https://github.com/aeolint/aeolint): `aeolint/aeolint`
+- [Node CLI](https://github.com/aeolint/cli): `aeolint/cli`
+- [Engine SDK](https://github.com/aeolint/sdk): `aeolint/sdk`
+- [npm — @aeolint/core](https://www.npmjs.com/package/@aeolint/core): the published rule engine.
+- [Documentation](https://aeolint.dev): configuration, scoring, exit codes.
+
+## License
+
+- [MIT](https://opensource.org/licenses/MIT) OR [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), at your option.

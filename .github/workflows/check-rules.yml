@@ -1,0 +1,39 @@
+name: check rules
+
+# The landing page renders the rule catalog from `rules.json`, which is
+# generated from the engine registry in `@aeolint/core`. If the engine
+# changes and the committed catalog is not regenerated, the page would
+# advertise rules the CLI does not check.
+#
+# This workflow fails the build in that case. It does not publish — GitHub
+# Pages serves `main` directly.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # The engine lives in the sibling repo; the script reads it from there.
+      - name: Check out the engine SDK
+        uses: actions/checkout@v4
+        with:
+          repository: aeolint/sdk
+          path: sdk
+
+      - name: Build the SDK
+        working-directory: sdk
+        run: npm ci && npm run build
+
+      - name: Check that rules.json matches the engine registry
+        run: node scripts/check-rules.mjs

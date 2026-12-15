@@ -1,0 +1,411 @@
+{
+  "generatedBy": "scripts/gen-rules.mjs",
+  "source": "@aeolint/core",
+  "ruleCount": 31,
+  "seoCount": 16,
+  "aeoCount": 15,
+  "severityCounts": {
+    "error": 10,
+    "warning": 12,
+    "info": 9
+  },
+  "groups": [
+    {
+      "name": "Page metadata",
+      "nameZh": "页面元信息",
+      "rules": [
+        "seo/title-missing",
+        "seo/title-length",
+        "seo/description-missing",
+        "seo/description-length"
+      ]
+    },
+    {
+      "name": "Headings & content structure",
+      "nameZh": "标题与内容结构",
+      "rules": [
+        "seo/h1-missing",
+        "seo/h1-multiple",
+        "seo/heading-order"
+      ]
+    },
+    {
+      "name": "Canonical & indexing",
+      "nameZh": "Canonical 与收录",
+      "rules": [
+        "seo/canonical-missing",
+        "seo/canonical-invalid",
+        "seo/robots-missing",
+        "seo/sitemap-missing",
+        "seo/x-robots-tag",
+        "seo/link-canonical-conflict"
+      ]
+    },
+    {
+      "name": "HTTP & delivery",
+      "nameZh": "HTTP 与交付",
+      "rules": [
+        "seo/http-status"
+      ]
+    },
+    {
+      "name": "Media & sharing",
+      "nameZh": "媒体与分享",
+      "rules": [
+        "seo/img-alt-missing",
+        "seo/opengraph-missing"
+      ]
+    },
+    {
+      "name": "AI crawler access",
+      "nameZh": "AI 爬虫准入",
+      "rules": [
+        "aeo/ai-crawler-blocked",
+        "aeo/ai-crawler-not-allowed",
+        "aeo/ai-crawlers-robots-missing"
+      ]
+    },
+    {
+      "name": "llms.txt",
+      "nameZh": "llms.txt",
+      "rules": [
+        "aeo/llms-txt-missing",
+        "aeo/llms-txt-empty",
+        "aeo/llms-txt-title-missing",
+        "aeo/llms-txt-summary-missing",
+        "aeo/llms-txt-links-missing",
+        "aeo/llms-txt-link-format"
+      ]
+    },
+    {
+      "name": "Structured data",
+      "nameZh": "结构化数据",
+      "rules": [
+        "aeo/jsonld-missing",
+        "aeo/jsonld-invalid",
+        "aeo/jsonld-type-suboptimal"
+      ]
+    },
+    {
+      "name": "Answer-engine readiness",
+      "nameZh": "答案引擎就绪度",
+      "rules": [
+        "aeo/content-thin",
+        "aeo/question-headings-missing",
+        "aeo/tldr-missing"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "seo/title-missing",
+      "family": "seo",
+      "severity": "error",
+      "alsoSeverity": null,
+      "checks": "The page has a <title> element.",
+      "checksZh": "页面存在 <title> 元素。",
+      "group": "Page metadata",
+      "groupZh": "页面元信息"
+    },
+    {
+      "id": "seo/title-length",
+      "family": "seo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "The title is 10-60 characters.",
+      "checksZh": "标题长度在 10-60 字符之间。",
+      "group": "Page metadata",
+      "groupZh": "页面元信息"
+    },
+    {
+      "id": "seo/description-missing",
+      "family": "seo",
+      "severity": "error",
+      "alsoSeverity": null,
+      "checks": "The page has a meta description.",
+      "checksZh": "页面存在 meta description。",
+      "group": "Page metadata",
+      "groupZh": "页面元信息"
+    },
+    {
+      "id": "seo/description-length",
+      "family": "seo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "The description is 50-160 characters.",
+      "checksZh": "描述长度在 50-160 字符之间。",
+      "group": "Page metadata",
+      "groupZh": "页面元信息"
+    },
+    {
+      "id": "seo/h1-missing",
+      "family": "seo",
+      "severity": "error",
+      "alsoSeverity": null,
+      "checks": "The page has an <h1>.",
+      "checksZh": "页面存在 <h1>。",
+      "group": "Headings & content structure",
+      "groupZh": "标题与内容结构"
+    },
+    {
+      "id": "seo/h1-multiple",
+      "family": "seo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "The page has exactly one <h1>.",
+      "checksZh": "页面有且仅有一个 <h1>。",
+      "group": "Headings & content structure",
+      "groupZh": "标题与内容结构"
+    },
+    {
+      "id": "seo/heading-order",
+      "family": "seo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "Heading levels do not skip (no h1 -> h3).",
+      "checksZh": "标题层级不跳级（不会从 h1 直接跳到 h3）。",
+      "group": "Headings & content structure",
+      "groupZh": "标题与内容结构"
+    },
+    {
+      "id": "seo/canonical-missing",
+      "family": "seo",
+      "severity": "error",
+      "alsoSeverity": null,
+      "checks": "A canonical link exists.",
+      "checksZh": "存在 canonical link。",
+      "group": "Canonical & indexing",
+      "groupZh": "Canonical 与收录"
+    },
+    {
+      "id": "seo/canonical-invalid",
+      "family": "seo",
+      "severity": "error",
+      "alsoSeverity": "warning",
+      "checks": "The canonical URL is present and absolute (empty href -> Error, relative -> Warning).",
+      "checksZh": "canonical URL 存在且为绝对地址（空 href 判 Error，相对地址判 Warning）。",
+      "group": "Canonical & indexing",
+      "groupZh": "Canonical 与收录"
+    },
+    {
+      "id": "seo/robots-missing",
+      "family": "seo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "robots.txt is reachable and looks like a robots.txt.",
+      "checksZh": "robots.txt 可访问，且看起来确实是 robots.txt。",
+      "group": "Canonical & indexing",
+      "groupZh": "Canonical 与收录"
+    },
+    {
+      "id": "seo/sitemap-missing",
+      "family": "seo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "sitemap.xml is reachable and looks like a sitemap.",
+      "checksZh": "sitemap.xml 可访问，且看起来确实是站点地图。",
+      "group": "Canonical & indexing",
+      "groupZh": "Canonical 与收录"
+    },
+    {
+      "id": "seo/img-alt-missing",
+      "family": "seo",
+      "severity": "error",
+      "alsoSeverity": null,
+      "checks": "Every <img> has an alt attribute.",
+      "checksZh": "每个 <img> 都有 alt 属性。",
+      "group": "Media & sharing",
+      "groupZh": "媒体与分享"
+    },
+    {
+      "id": "seo/opengraph-missing",
+      "family": "seo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "og:title, og:description and og:image are all present.",
+      "checksZh": "og:title、og:description、og:image 三者齐全。",
+      "group": "Media & sharing",
+      "groupZh": "媒体与分享"
+    },
+    {
+      "id": "seo/http-status",
+      "family": "seo",
+      "severity": "error",
+      "alsoSeverity": null,
+      "checks": "The final response status is 2xx.",
+      "checksZh": "最终响应状态码是 2xx。",
+      "group": "HTTP & delivery",
+      "groupZh": "HTTP 与交付"
+    },
+    {
+      "id": "seo/x-robots-tag",
+      "family": "seo",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "The X-Robots-Tag response header does not say noindex / nofollow.",
+      "checksZh": "X-Robots-Tag 响应头没有 noindex / nofollow。",
+      "group": "Canonical & indexing",
+      "groupZh": "Canonical 与收录"
+    },
+    {
+      "id": "seo/link-canonical-conflict",
+      "family": "seo",
+      "severity": "error",
+      "alsoSeverity": null,
+      "checks": "The Link: rel=canonical header agrees with the page canonical.",
+      "checksZh": "Link: rel=canonical 响应头与页面内 canonical 一致。",
+      "group": "Canonical & indexing",
+      "groupZh": "Canonical 与收录"
+    },
+    {
+      "id": "aeo/ai-crawler-blocked",
+      "family": "aeo",
+      "severity": "error",
+      "alsoSeverity": "warning",
+      "checks": "robots.txt does not block the AI crawlers (search-citation -> Error, training -> Warning).",
+      "checksZh": "robots.txt 没有屏蔽 AI 爬虫（屏蔽检索型判 Error，屏蔽训练型判 Warning）。",
+      "group": "AI crawler access",
+      "groupZh": "AI 爬虫准入"
+    },
+    {
+      "id": "aeo/ai-crawler-not-allowed",
+      "family": "aeo",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "The AI crawlers have an explicit User-agent group.",
+      "checksZh": "AI 爬虫有显式的 User-agent 分组。",
+      "group": "AI crawler access",
+      "groupZh": "AI 爬虫准入"
+    },
+    {
+      "id": "aeo/ai-crawlers-robots-missing",
+      "family": "aeo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "robots.txt exists at all, so crawler access can be verified.",
+      "checksZh": "存在 robots.txt，爬虫准入情况才谈得上可验证。",
+      "group": "AI crawler access",
+      "groupZh": "AI 爬虫准入"
+    },
+    {
+      "id": "aeo/llms-txt-missing",
+      "family": "aeo",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "/llms.txt exists at the site root (optional — informational).",
+      "checksZh": "站点根目录存在 /llms.txt（可选项，仅供参考）。",
+      "group": "llms.txt",
+      "groupZh": "llms.txt"
+    },
+    {
+      "id": "aeo/llms-txt-empty",
+      "family": "aeo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "/llms.txt is not empty.",
+      "checksZh": "/llms.txt 不是空的。",
+      "group": "llms.txt",
+      "groupZh": "llms.txt"
+    },
+    {
+      "id": "aeo/llms-txt-title-missing",
+      "family": "aeo",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "/llms.txt has an H1 title.",
+      "checksZh": "/llms.txt 有 H1 标题。",
+      "group": "llms.txt",
+      "groupZh": "llms.txt"
+    },
+    {
+      "id": "aeo/llms-txt-summary-missing",
+      "family": "aeo",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "/llms.txt has a blockquote summary.",
+      "checksZh": "/llms.txt 有 blockquote 摘要。",
+      "group": "llms.txt",
+      "groupZh": "llms.txt"
+    },
+    {
+      "id": "aeo/llms-txt-links-missing",
+      "family": "aeo",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "/llms.txt links to key pages.",
+      "checksZh": "/llms.txt 链接到了关键页面。",
+      "group": "llms.txt",
+      "groupZh": "llms.txt"
+    },
+    {
+      "id": "aeo/llms-txt-link-format",
+      "family": "aeo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "Links use the `- [Title](url): description` format.",
+      "checksZh": "链接使用 `- [Title](url): description` 格式。",
+      "group": "llms.txt",
+      "groupZh": "llms.txt"
+    },
+    {
+      "id": "aeo/jsonld-missing",
+      "family": "aeo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "JSON-LD structured data exists.",
+      "checksZh": "存在 JSON-LD 结构化数据。",
+      "group": "Structured data",
+      "groupZh": "结构化数据"
+    },
+    {
+      "id": "aeo/jsonld-invalid",
+      "family": "aeo",
+      "severity": "error",
+      "alsoSeverity": null,
+      "checks": "The JSON-LD block is syntactically valid JSON.",
+      "checksZh": "JSON-LD 块是语法合法的 JSON。",
+      "group": "Structured data",
+      "groupZh": "结构化数据"
+    },
+    {
+      "id": "aeo/jsonld-type-suboptimal",
+      "family": "aeo",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "A high-value type (FAQPage, HowTo, Article, Organization) is used.",
+      "checksZh": "使用了高价值类型（FAQPage、HowTo、Article、Organization）。",
+      "group": "Structured data",
+      "groupZh": "结构化数据"
+    },
+    {
+      "id": "aeo/content-thin",
+      "family": "aeo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "Enough text is server-rendered for a crawler to read.",
+      "checksZh": "正文有足够的服务端渲染文本，供爬虫读取。",
+      "group": "Answer-engine readiness",
+      "groupZh": "答案引擎就绪度"
+    },
+    {
+      "id": "aeo/question-headings-missing",
+      "family": "aeo",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "Headings are phrased as What / How / Why questions.",
+      "checksZh": "标题以 What / How / Why 疑问句形式撰写。",
+      "group": "Answer-engine readiness",
+      "groupZh": "答案引擎就绪度"
+    },
+    {
+      "id": "aeo/tldr-missing",
+      "family": "aeo",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "The first paragraph leads with the conclusion.",
+      "checksZh": "首段以结论开头。",
+      "group": "Answer-engine readiness",
+      "groupZh": "答案引擎就绪度"
+    }
+  ]
+}
