@@ -520,8 +520,8 @@ ${CSS}
     <h1>AEOLint — the all-in-one linter for SEO, AEO, and GEO</h1>
     <div class="tagline">Audit your website for Google, ChatGPT, and Perplexity — SEO, AEO and GEO in one pass.</div>
     <p class="lede">
-      Is your site ready for Google, ChatGPT and Perplexity? AEOLint is a one-stop
-      static checker for the modern web. It reads a page once and grades it across
+      What does it take to be ready for Google, ChatGPT and Perplexity? AEOLint is a
+      one-stop static checker for the modern web. It reads a page once and grades it across
       three lenses at the same time: <strong>SEO</strong> (the technical
       foundation), <strong>AEO</strong> (Answer Engine Optimization — can ChatGPT and
       Perplexity crawl, parse and quote you?) and <strong>GEO</strong> (Generative Engine
