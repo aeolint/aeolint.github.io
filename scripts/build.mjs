@@ -404,8 +404,8 @@ function englishPage(catalog, sample) {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>AEOLint — SEO, AEO &amp; GEO Linter | Check Your Website for AI Search</title>
-<meta name="description" content="Free open source SEO linter and AEO checker. Audit your site for Google, ChatGPT and Perplexity: canonical tags, alt text, llms.txt, AI crawler access and JSON-LD. 31 rules." />
+<title>AEOLint — SEO, AEO &amp; GEO Linter | Audit Your Website</title>
+<meta name="description" content="Free open source SEO linter and AEO checker. Audit your site for Google, ChatGPT and Perplexity: canonical, alt text, llms.txt, AI crawlers, JSON-LD." />
 <meta name="keywords" content="seo linter, aeo checker, geo checker, llms.txt checker, ai crawler checker, check my website seo, seo audit tool, answer engine optimization, generative engine optimization, website seo checker" />
 <link rel="canonical" href="${SITE.origin}/" />
 <link rel="alternate" hreflang="en" href="${SITE.origin}/" />
