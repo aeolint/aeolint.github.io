@@ -338,6 +338,45 @@ footer a { color: var(--accent-2); }
 /* JSON-LD                                                            */
 /* ------------------------------------------------------------------ */
 
+/**
+ * The FAQ, as data — so the visible list and the FAQPage markup come from
+ * one place and cannot drift apart.
+ */
+const FAQ = {
+  en: [
+    { q: "What is AEO?", a: "AEO is Answer Engine Optimization — the practice of making sure AI answer engines such as ChatGPT Search, Perplexity and Google AI Overviews can crawl, parse and quote your page. It shares most of its plumbing with SEO but adds requirements around crawler access, structured data and how directly your prose answers a question." },
+    { q: "What is GEO, and how is it different from AEO?", a: "GEO is Generative Engine Optimization — the same content measured for how well a generative engine can extract and cite it. In AEOLint the two live in one rule family and are checked together; --preset geo is an alias of --preset aeo." },
+    { q: "Does my site really need an llms.txt?", a: "It is helpful but not mandatory, and AEOLint treats it that way — a missing /llms.txt is an informational finding, never an error. Publish one if you want to give AI agents a curated map of your site; do not assume it is what gets you cited." },
+    { q: "Does the AI crawler rule block me from using my content for training?", a: "No, and that is the point of the split. Blocking GPTBot, ClaudeBot, Google-Extended, CCBot or Bytespider — the training crawlers — is a warning, because that is a legitimate choice. Blocking OAI-SearchBot, Claude-SearchBot or PerplexityBot — the crawlers that fetch pages to cite them in answers — is an error, because it removes you from AI results entirely." },
+    { q: "Is AEOLint free?", a: "Yes. AEOLint is free and open source, licensed MIT OR Apache-2.0. The web app and the CLI both cost $0 and there is no account, no key and no usage cap." },
+    { q: "Does it check my site from the outside or from the inside?", a: "Both ways are supported. aeolint check https://example.com fetches the page and probes /robots.txt, /sitemap.xml, /llms.txt and /llms-full.txt at the same origin. aeolint check ./dist reads a local build directory — useful in CI, before you deploy." },
+    { q: "What counts as a \"check my website SEO\" score?", a: "One number from 0 to 100 plus a letter grade, derived from every finding: errors cost 8 points each (capped at 60), warnings 3 each (capped at 25), infos 1 each (capped at 10)." },
+  ],
+  zh: [
+    { q: "AEO 是什么？", a: "AEO 即 Answer Engine Optimization（答案引擎优化），指让 ChatGPT Search、 Perplexity、Google AI Overviews 这类答案引擎能够抓取、解析并引用你的页面。 它和 SEO 共享大部分底层要求，但额外考察爬虫准入、结构化数据，以及你的正文 是否能直接回答一个问题。" },
+    { q: "GEO 和 AEO 有什么区别？", a: "GEO 即 Generative Engine Optimization（生成式引擎优化），是同一份内容被衡量 “生成式引擎能不能抽取与引用”的程度。在 AEOLint 里两者属于同一族规则，一起检查； --preset geo 就是 --preset aeo 的别名。" },
+    { q: "我的网站真的需要 llms.txt 吗？", a: "有帮助，但不是必须，AEOLint 也是这么判定的 —— 缺 /llms.txt 只算提示级（Info），永远不是错误。想要就给 AI agent 一份精选站点地图； 但别以为有了它就会被引用。" },
+    { q: "AI 爬虫那条规则会逼我开放内容给模型训练吗？", a: "不会，这正是区分两类的意义。屏蔽 GPTBot、ClaudeBot、 Google-Extended、CCBot、Bytespider 这些训练型爬虫只判 Warning，因为那是合理的选择。而屏蔽 OAI-SearchBot、Claude-SearchBot、PerplexityBot 这些负责抓取并引用的检索型爬虫会判 Error —— 那等于把自己踢出 AI 答案。" },
+    { q: "AEOLint 收费吗？", a: "不收费。AEOLint 免费且开源，许可证是 MIT OR Apache-2.0。Web app 和 CLI 都是 0 元，无需账号、无需 API key、没有次数限制。" },
+    { q: "它是外部体检还是读源码？", a: "两种都行。aeolint check https://example.com 会抓取页面，并在同一 域名下探测 /robots.txt、/sitemap.xml、llms.txt、 llms-full.txt。aeolint check ./dist 则读本地构建目录， 适合在 CI 里部署前跑。" },
+    { q: "“检测我的网站 SEO”最后给出的分数是怎么算的？", a: "一个 0–100 的分数加一个字母等级，由全部命中推导：每条 Error 扣 8 分 （最多扣 60），每条 Warning 扣 3 分（最多扣 25），每条 Info 扣 1 分（最多扣 10）。" },
+  ],
+};
+
+/**
+ * Render the FAQ list.
+ *
+ * @param {string} lang
+ * @returns {string}
+ */
+function renderFaq(lang) {
+  const items = FAQ[lang] || FAQ.en;
+  const dl = items
+    .map((x) => `      <dt>${esc(x.q)}</dt>\n      <dd>${esc(x.a)}</dd>`)
+    .join('\n');
+  return `<dl class="faq">\n${dl}\n    </dl>`;
+}
+
 /** The SoftwareApplication + WebSite graph. */
 function jsonLd(lang) {
   const graph = {
@@ -388,6 +427,20 @@ function jsonLd(lang) {
       },
     ],
   };
+  // The FAQ is on the page already; FAQPage markup is what lets an answer
+  // engine lift it out as a real answer. Our own linter asks for it
+  // (aeo/jsonld-type-suboptimal), and it is worth having.
+  graph['@graph'].push({
+    '@type': 'FAQPage',
+    '@id': `${SITE.origin}/#faq`,
+    inLanguage: lang,
+    mainEntity: (FAQ[lang] || FAQ.en).map((x) => ({
+      '@type': 'Question',
+      name: x.q,
+      acceptedAnswer: { '@type': 'Answer', text: x.a },
+    })),
+  });
+
   delete graph['@graph'][1].screenshot;
   return JSON.stringify(graph, null, 2);
 }
@@ -465,7 +518,7 @@ ${CSS}
   <div class="wrap">
     <span class="eyebrow">Free &amp; open source · MIT / Apache-2.0</span>
     <h1>AEOLint — the all-in-one linter for SEO, AEO, and GEO</h1>
-    <p class="tagline">Audit your website for Google, ChatGPT, and Perplexity.</p>
+    <p class="tagline">Audit your website for Google, ChatGPT, and Perplexity — SEO, AEO and GEO in one pass.</p>
     <p class="lede">
       AEOLint is a one-stop static checker for the modern web. It reads a page once and
       grades it across three lenses at the same time: <strong>SEO</strong> (the technical
@@ -745,51 +798,7 @@ ${rules}
 <section id="faq">
   <div class="wrap">
     <h2>FAQ</h2>
-    <dl class="faq">
-      <dt>What is AEO?</dt>
-      <dd>AEO is Answer Engine Optimization — the practice of making sure AI answer
-      engines such as ChatGPT Search, Perplexity and Google AI Overviews can crawl,
-      parse and quote your page. It shares most of its plumbing with SEO but adds
-      requirements around crawler access, structured data and how directly your prose
-      answers a question.</dd>
-
-      <dt>What is GEO, and how is it different from AEO?</dt>
-      <dd>GEO is Generative Engine Optimization — the same content measured for how
-      well a generative engine can extract and cite it. In AEOLint the two live in one
-      rule family and are checked together; <code>--preset geo</code> is an alias of
-      <code>--preset aeo</code>.</dd>
-
-      <dt>Does my site really need an llms.txt?</dt>
-      <dd>It is helpful but not mandatory, and AEOLint treats it that way — a missing
-      <code>/llms.txt</code> is an informational finding, never an error. Publish one if
-      you want to give AI agents a curated map of your site; do not assume it is what
-      gets you cited.</dd>
-
-      <dt>Does the AI crawler rule block me from using my content for training?</dt>
-      <dd>No, and that is the point of the split. Blocking <code>GPTBot</code>,
-      <code>ClaudeBot</code>, <code>Google-Extended</code>, <code>CCBot</code> or
-      <code>Bytespider</code> — the training crawlers — is a warning, because that is a
-      legitimate choice. Blocking <code>OAI-SearchBot</code>,
-      <code>Claude-SearchBot</code> or <code>PerplexityBot</code> — the crawlers that
-      fetch pages to cite them in answers — is an error, because it removes you from
-      AI results entirely.</dd>
-
-      <dt>Is AEOLint free?</dt>
-      <dd>Yes. AEOLint is free and open source, licensed MIT OR Apache-2.0. The web
-      app and the CLI both cost $0 and there is no account, no key and no usage cap.</dd>
-
-      <dt>Does it check my site from the outside or from the inside?</dt>
-      <dd>Both ways are supported. <code>aeolint check https://example.com</code> fetches
-      the page and probes <code>/robots.txt</code>, <code>/sitemap.xml</code>,
-      <code>/llms.txt</code> and <code>/llms-full.txt</code> at the same origin.
-      <code>aeolint check ./dist</code> reads a local build directory — useful in CI,
-      before you deploy.</dd>
-
-      <dt>What counts as a "check my website SEO" score?</dt>
-      <dd>One number from 0 to 100 plus a letter grade, derived from every finding:
-      errors cost 8 points each (capped at 60), warnings 3 each (capped at 25), infos
-      1 each (capped at 10).</dd>
-    </dl>
+    ${renderFaq('en')}
   </div>
 </section>
 
@@ -919,7 +928,7 @@ ${CSS}
   <div class="wrap">
     <span class="eyebrow">免费开源 · MIT / Apache-2.0</span>
     <h1>AEOLint —— SEO、AEO 与 GEO 的一体化检查器</h1>
-    <p class="tagline">体检你的网站，让它同时面对 Google、ChatGPT 与 Perplexity。</p>
+    <p class="tagline">体检你的网站，让它同时面对 Google、ChatGPT 与 Perplexity —— SEO、AEO 与 GEO 一次查清。</p>
     <p class="lede">
       AEOLint 是面向新一代互联网的一站式静态检查器。一次读取页面，同时从三个维度打分：
       <strong>SEO</strong>（传统技术地基）、<strong>AEO</strong>（答案引擎优化 —— ChatGPT 与
@@ -1186,44 +1195,7 @@ ${rules}
 <section id="faq">
   <div class="wrap">
     <h2>常见问题</h2>
-    <dl class="faq">
-      <dt>AEO 是什么？</dt>
-      <dd>AEO 即 Answer Engine Optimization（答案引擎优化），指让 ChatGPT Search、
-      Perplexity、Google AI Overviews 这类答案引擎能够抓取、解析并引用你的页面。
-      它和 SEO 共享大部分底层要求，但额外考察爬虫准入、结构化数据，以及你的正文
-      是否能直接回答一个问题。</dd>
-
-      <dt>GEO 和 AEO 有什么区别？</dt>
-      <dd>GEO 即 Generative Engine Optimization（生成式引擎优化），是同一份内容被衡量
-      “生成式引擎能不能抽取与引用”的程度。在 AEOLint 里两者属于同一族规则，一起检查；
-      <code>--preset geo</code> 就是 <code>--preset aeo</code> 的别名。</dd>
-
-      <dt>我的网站真的需要 llms.txt 吗？</dt>
-      <dd>有帮助，但不是必须，AEOLint 也是这么判定的 —— 缺 <code>/llms.txt</code>
-      只算提示级（Info），永远不是错误。想要就给 AI agent 一份精选站点地图；
-      但别以为有了它就会被引用。</dd>
-
-      <dt>AI 爬虫那条规则会逼我开放内容给模型训练吗？</dt>
-      <dd>不会，这正是区分两类的意义。屏蔽 <code>GPTBot</code>、<code>ClaudeBot</code>、
-      <code>Google-Extended</code>、<code>CCBot</code>、<code>Bytespider</code>
-      这些训练型爬虫只判 Warning，因为那是合理的选择。而屏蔽
-      <code>OAI-SearchBot</code>、<code>Claude-SearchBot</code>、<code>PerplexityBot</code>
-      这些负责抓取并引用的检索型爬虫会判 Error —— 那等于把自己踢出 AI 答案。</dd>
-
-      <dt>AEOLint 收费吗？</dt>
-      <dd>不收费。AEOLint 免费且开源，许可证是 MIT OR Apache-2.0。Web app 和 CLI 都是
-      0 元，无需账号、无需 API key、没有次数限制。</dd>
-
-      <dt>它是外部体检还是读源码？</dt>
-      <dd>两种都行。<code>aeolint check https://example.com</code> 会抓取页面，并在同一
-      域名下探测 <code>/robots.txt</code>、<code>/sitemap.xml</code>、<code>llms.txt</code>、
-      <code>llms-full.txt</code>。<code>aeolint check ./dist</code> 则读本地构建目录，
-      适合在 CI 里部署前跑。</dd>
-
-      <dt>“检测我的网站 SEO”最后给出的分数是怎么算的？</dt>
-      <dd>一个 0–100 的分数加一个字母等级，由全部命中推导：每条 Error 扣 8 分
-      （最多扣 60），每条 Warning 扣 3 分（最多扣 25），每条 Info 扣 1 分（最多扣 10）。</dd>
-    </dl>
+    ${renderFaq('zh')}
   </div>
 </section>
 

@@ -78,6 +78,69 @@
         "name": "AEOLint documentation",
         "url": "https://aeolint.dev"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://aeolint.github.io/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is AEO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AEO is Answer Engine Optimization — the practice of making sure AI answer engines such as ChatGPT Search, Perplexity and Google AI Overviews can crawl, parse and quote your page. It shares most of its plumbing with SEO but adds requirements around crawler access, structured data and how directly your prose answers a question."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is GEO, and how is it different from AEO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GEO is Generative Engine Optimization — the same content measured for how well a generative engine can extract and cite it. In AEOLint the two live in one rule family and are checked together; --preset geo is an alias of --preset aeo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does my site really need an llms.txt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is helpful but not mandatory, and AEOLint treats it that way — a missing /llms.txt is an informational finding, never an error. Publish one if you want to give AI agents a curated map of your site; do not assume it is what gets you cited."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the AI crawler rule block me from using my content for training?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, and that is the point of the split. Blocking GPTBot, ClaudeBot, Google-Extended, CCBot or Bytespider — the training crawlers — is a warning, because that is a legitimate choice. Blocking OAI-SearchBot, Claude-SearchBot or PerplexityBot — the crawlers that fetch pages to cite them in answers — is an error, because it removes you from AI results entirely."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is AEOLint free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. AEOLint is free and open source, licensed MIT OR Apache-2.0. The web app and the CLI both cost $0 and there is no account, no key and no usage cap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it check my site from the outside or from the inside?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both ways are supported. aeolint check https://example.com fetches the page and probes /robots.txt, /sitemap.xml, /llms.txt and /llms-full.txt at the same origin. aeolint check ./dist reads a local build directory — useful in CI, before you deploy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What counts as a \"check my website SEO\" score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One number from 0 to 100 plus a letter grade, derived from every finding: errors cost 8 points each (capped at 60), warnings 3 each (capped at 25), infos 1 each (capped at 10)."
+          }
+        }
+      ]
     }
   ]
 }
@@ -309,7 +372,7 @@ footer a { color: var(--accent-2); }
   <div class="wrap">
     <span class="eyebrow">Free &amp; open source · MIT / Apache-2.0</span>
     <h1>AEOLint — the all-in-one linter for SEO, AEO, and GEO</h1>
-    <p class="tagline">Audit your website for Google, ChatGPT, and Perplexity.</p>
+    <p class="tagline">Audit your website for Google, ChatGPT, and Perplexity — SEO, AEO and GEO in one pass.</p>
     <p class="lede">
       AEOLint is a one-stop static checker for the modern web. It reads a page once and
       grades it across three lenses at the same time: <strong>SEO</strong> (the technical
@@ -1230,48 +1293,19 @@ Info (3):
     <h2>FAQ</h2>
     <dl class="faq">
       <dt>What is AEO?</dt>
-      <dd>AEO is Answer Engine Optimization — the practice of making sure AI answer
-      engines such as ChatGPT Search, Perplexity and Google AI Overviews can crawl,
-      parse and quote your page. It shares most of its plumbing with SEO but adds
-      requirements around crawler access, structured data and how directly your prose
-      answers a question.</dd>
-
+      <dd>AEO is Answer Engine Optimization — the practice of making sure AI answer engines such as ChatGPT Search, Perplexity and Google AI Overviews can crawl, parse and quote your page. It shares most of its plumbing with SEO but adds requirements around crawler access, structured data and how directly your prose answers a question.</dd>
       <dt>What is GEO, and how is it different from AEO?</dt>
-      <dd>GEO is Generative Engine Optimization — the same content measured for how
-      well a generative engine can extract and cite it. In AEOLint the two live in one
-      rule family and are checked together; <code>--preset geo</code> is an alias of
-      <code>--preset aeo</code>.</dd>
-
+      <dd>GEO is Generative Engine Optimization — the same content measured for how well a generative engine can extract and cite it. In AEOLint the two live in one rule family and are checked together; --preset geo is an alias of --preset aeo.</dd>
       <dt>Does my site really need an llms.txt?</dt>
-      <dd>It is helpful but not mandatory, and AEOLint treats it that way — a missing
-      <code>/llms.txt</code> is an informational finding, never an error. Publish one if
-      you want to give AI agents a curated map of your site; do not assume it is what
-      gets you cited.</dd>
-
+      <dd>It is helpful but not mandatory, and AEOLint treats it that way — a missing /llms.txt is an informational finding, never an error. Publish one if you want to give AI agents a curated map of your site; do not assume it is what gets you cited.</dd>
       <dt>Does the AI crawler rule block me from using my content for training?</dt>
-      <dd>No, and that is the point of the split. Blocking <code>GPTBot</code>,
-      <code>ClaudeBot</code>, <code>Google-Extended</code>, <code>CCBot</code> or
-      <code>Bytespider</code> — the training crawlers — is a warning, because that is a
-      legitimate choice. Blocking <code>OAI-SearchBot</code>,
-      <code>Claude-SearchBot</code> or <code>PerplexityBot</code> — the crawlers that
-      fetch pages to cite them in answers — is an error, because it removes you from
-      AI results entirely.</dd>
-
+      <dd>No, and that is the point of the split. Blocking GPTBot, ClaudeBot, Google-Extended, CCBot or Bytespider — the training crawlers — is a warning, because that is a legitimate choice. Blocking OAI-SearchBot, Claude-SearchBot or PerplexityBot — the crawlers that fetch pages to cite them in answers — is an error, because it removes you from AI results entirely.</dd>
       <dt>Is AEOLint free?</dt>
-      <dd>Yes. AEOLint is free and open source, licensed MIT OR Apache-2.0. The web
-      app and the CLI both cost $0 and there is no account, no key and no usage cap.</dd>
-
+      <dd>Yes. AEOLint is free and open source, licensed MIT OR Apache-2.0. The web app and the CLI both cost $0 and there is no account, no key and no usage cap.</dd>
       <dt>Does it check my site from the outside or from the inside?</dt>
-      <dd>Both ways are supported. <code>aeolint check https://example.com</code> fetches
-      the page and probes <code>/robots.txt</code>, <code>/sitemap.xml</code>,
-      <code>/llms.txt</code> and <code>/llms-full.txt</code> at the same origin.
-      <code>aeolint check ./dist</code> reads a local build directory — useful in CI,
-      before you deploy.</dd>
-
-      <dt>What counts as a "check my website SEO" score?</dt>
-      <dd>One number from 0 to 100 plus a letter grade, derived from every finding:
-      errors cost 8 points each (capped at 60), warnings 3 each (capped at 25), infos
-      1 each (capped at 10).</dd>
+      <dd>Both ways are supported. aeolint check https://example.com fetches the page and probes /robots.txt, /sitemap.xml, /llms.txt and /llms-full.txt at the same origin. aeolint check ./dist reads a local build directory — useful in CI, before you deploy.</dd>
+      <dt>What counts as a &quot;check my website SEO&quot; score?</dt>
+      <dd>One number from 0 to 100 plus a letter grade, derived from every finding: errors cost 8 points each (capped at 60), warnings 3 each (capped at 25), infos 1 each (capped at 10).</dd>
     </dl>
   </div>
 </section>
