@@ -518,10 +518,11 @@ ${CSS}
   <div class="wrap">
     <span class="eyebrow">Free &amp; open source · MIT / Apache-2.0</span>
     <h1>AEOLint — the all-in-one linter for SEO, AEO, and GEO</h1>
-    <p class="tagline">Audit your website for Google, ChatGPT, and Perplexity — SEO, AEO and GEO in one pass.</p>
+    <div class="tagline">Audit your website for Google, ChatGPT, and Perplexity — SEO, AEO and GEO in one pass.</div>
     <p class="lede">
-      AEOLint is a one-stop static checker for the modern web. It reads a page once and
-      grades it across three lenses at the same time: <strong>SEO</strong> (the technical
+      Is your site ready for Google, ChatGPT and Perplexity? AEOLint is a one-stop
+      static checker for the modern web. It reads a page once and grades it across
+      three lenses at the same time: <strong>SEO</strong> (the technical
       foundation), <strong>AEO</strong> (Answer Engine Optimization — can ChatGPT and
       Perplexity crawl, parse and quote you?) and <strong>GEO</strong> (Generative Engine
       Optimization — the same content, measured for how well a generative engine can
@@ -928,9 +929,10 @@ ${CSS}
   <div class="wrap">
     <span class="eyebrow">免费开源 · MIT / Apache-2.0</span>
     <h1>AEOLint —— SEO、AEO 与 GEO 的一体化检查器</h1>
-    <p class="tagline">体检你的网站，让它同时面对 Google、ChatGPT 与 Perplexity —— SEO、AEO 与 GEO 一次查清。</p>
+    <div class="tagline">体检你的网站，让它同时面对 Google、ChatGPT 与 Perplexity —— SEO、AEO 与 GEO 一次查清。</div>
     <p class="lede">
-      AEOLint 是面向新一代互联网的一站式静态检查器。一次读取页面，同时从三个维度打分：
+      你的站能被 Google、ChatGPT 与 Perplexity 读懂吗？AEOLint 是面向新一代互联网的
+      一站式静态检查器。一次读取页面，同时从三个维度打分：
       <strong>SEO</strong>（传统技术地基）、<strong>AEO</strong>（答案引擎优化 —— ChatGPT 与
       Perplexity 能不能抓取、解析并引用你）、<strong>GEO</strong>（生成式引擎优化 ——
       同一份内容，衡量生成式引擎能否抽取与引用）。31 条规则，一次扫描，一个分数。
