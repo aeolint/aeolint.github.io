@@ -20,13 +20,13 @@
 <meta property="og:url" content="https://aeolint.github.io/" />
 <meta property="og:title" content="AEOLint — The all-in-one linter for SEO, AEO, and GEO" />
 <meta property="og:description" content="Audit your website for Google, ChatGPT, and Perplexity. 31 rules covering technical SEO, AI crawler access, llms.txt and JSON-LD. Free and open source." />
-<meta property="og:image" content="https://aeolint.github.io/assets/og.svg" />
+<meta property="og:image" content="https://aeolint.github.io/assets/og.png" />
 <meta property="og:image:alt" content="AEOLint — the all-in-one linter for SEO, AEO and GEO" />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="AEOLint — The all-in-one linter for SEO, AEO, and GEO" />
 <meta name="twitter:description" content="Audit your website for Google, ChatGPT, and Perplexity. 31 rules. Free and open source." />
-<meta name="twitter:image" content="https://aeolint.github.io/assets/og.svg" />
+<meta name="twitter:image" content="https://aeolint.github.io/assets/og.png" />
 <meta name="twitter:image:alt" content="AEOLint — the all-in-one linter for SEO, AEO and GEO" />
 
 <link rel="icon" href="https://aeolint.github.io/assets/favicon.svg" type="image/svg+xml" />
@@ -493,6 +493,10 @@ aeolint check https://example.com</code></pre>
     </p>
 
     <h3>Audit a live URL</h3>
+    <p class="section-lede">
+      One URL in, one report out — the page is fetched, parsed and checked against
+      every rule in the set you selected.
+    </p>
     <pre><code>aeolint check https://example.com</code></pre>
 
     <h3>Audit a local static build</h3>
@@ -505,6 +509,10 @@ aeolint check https://example.com</code></pre>
     <pre><code>aeolint check ./dist</code></pre>
 
     <h3>Presets</h3>
+    <p class="section-lede">
+      A preset is just a filter over the same rule set — pick the family you care
+      about, or run all of it.
+    </p>
     <div class="table-wrap">
       <table class="rules">
         <thead>
@@ -539,6 +547,9 @@ aeolint check ./dist --json --fail-under 80</code></pre>
     </p>
 
     <h3>Other commands and options</h3>
+    <p class="section-lede">
+      Everything else the CLI accepts, in one place.
+    </p>
     <div class="table-wrap">
       <table class="rules">
         <thead>

@@ -474,13 +474,13 @@ function englishPage(catalog, sample) {
 <meta property="og:url" content="${SITE.origin}/" />
 <meta property="og:title" content="AEOLint — The all-in-one linter for SEO, AEO, and GEO" />
 <meta property="og:description" content="Audit your website for Google, ChatGPT, and Perplexity. 31 rules covering technical SEO, AI crawler access, llms.txt and JSON-LD. Free and open source." />
-<meta property="og:image" content="${SITE.origin}/assets/og.svg" />
+<meta property="og:image" content="${SITE.origin}/assets/og.png" />
 <meta property="og:image:alt" content="AEOLint — the all-in-one linter for SEO, AEO and GEO" />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="AEOLint — The all-in-one linter for SEO, AEO, and GEO" />
 <meta name="twitter:description" content="Audit your website for Google, ChatGPT, and Perplexity. 31 rules. Free and open source." />
-<meta name="twitter:image" content="${SITE.origin}/assets/og.svg" />
+<meta name="twitter:image" content="${SITE.origin}/assets/og.png" />
 <meta name="twitter:image:alt" content="AEOLint — the all-in-one linter for SEO, AEO and GEO" />
 
 <link rel="icon" href="${SITE.origin}/assets/favicon.svg" type="image/svg+xml" />
@@ -639,6 +639,10 @@ aeolint check https://example.com</code></pre>
     </p>
 
     <h3>Audit a live URL</h3>
+    <p class="section-lede">
+      One URL in, one report out — the page is fetched, parsed and checked against
+      every rule in the set you selected.
+    </p>
     <pre><code>aeolint check https://example.com</code></pre>
 
     <h3>Audit a local static build</h3>
@@ -651,6 +655,10 @@ aeolint check https://example.com</code></pre>
     <pre><code>aeolint check ./dist</code></pre>
 
     <h3>Presets</h3>
+    <p class="section-lede">
+      A preset is just a filter over the same rule set — pick the family you care
+      about, or run all of it.
+    </p>
     <div class="table-wrap">
       <table class="rules">
         <thead>
@@ -685,6 +693,9 @@ aeolint check ./dist --json --fail-under 80</code></pre>
     </p>
 
     <h3>Other commands and options</h3>
+    <p class="section-lede">
+      Everything else the CLI accepts, in one place.
+    </p>
     <div class="table-wrap">
       <table class="rules">
         <thead>
@@ -885,13 +896,13 @@ function chinesePage(catalog, sample) {
 <meta property="og:url" content="${SITE.origin}/zh/" />
 <meta property="og:title" content="AEOLint —— SEO / AEO / GEO 一体化检查器" />
 <meta property="og:description" content="一次体检你的网站：SEO 技术基础、AI 爬虫准入、llms.txt、JSON-LD 结构化数据与答案引擎就绪度。31 条规则，免费开源。" />
-<meta property="og:image" content="${SITE.origin}/assets/og.svg" />
+<meta property="og:image" content="${SITE.origin}/assets/og.png" />
 <meta property="og:image:alt" content="AEOLint —— SEO、AEO 与 GEO 的一体化检查器" />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="AEOLint —— SEO / AEO / GEO 一体化检查器" />
 <meta name="twitter:description" content="一次体检你的网站：SEO 技术基础、AI 爬虫准入、llms.txt、JSON-LD 与答案引擎就绪度。31 条规则，免费开源。" />
-<meta name="twitter:image" content="${SITE.origin}/assets/og.svg" />
+<meta name="twitter:image" content="${SITE.origin}/assets/og.png" />
 <meta name="twitter:image:alt" content="AEOLint —— SEO、AEO 与 GEO 的一体化检查器" />
 
 <link rel="icon" href="${SITE.origin}/assets/favicon.svg" type="image/svg+xml" />
