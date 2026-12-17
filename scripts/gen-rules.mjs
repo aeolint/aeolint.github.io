@@ -56,6 +56,88 @@ const SDK_CANDIDATES = [
  * engine. Only what the engine does not know is.
  */
 const EXTRAS = {
+
+  // ---- 站点级 ----
+  'site/orphan-page': {
+    zh: '没有任何页面链到它 —— 爬虫顺着链接走不到这一页。',
+    group: 'Site structure',
+    groupZh: '站点结构',
+  },
+  'site/unreachable-page': {
+    zh: '有人链它，但它跟首页断开 —— 那一簇页面整体够不到。',
+    group: 'Site structure',
+    groupZh: '站点结构',
+  },
+  'site/deep-page': {
+    zh: '离首页超过三下 —— 抓取预算到不了那么深。',
+    group: 'Site structure',
+    groupZh: '站点结构',
+  },
+  'site/hub-page': {
+    zh: '站内链接最集中的一页 —— 站点的枢纽（结构提示，不是权威判断）。',
+    group: 'Site structure',
+    groupZh: '站点结构',
+  },
+  'site/sitemap-noindex': {
+    zh: '列在 sitemap.xml 里，却写着不许索引 —— 两条指令互相抵消。',
+    group: 'Sitemap & indexing',
+    groupZh: 'Sitemap 与收录',
+  },
+  'site/sitemap-dead-url': {
+    zh: '列在 sitemap.xml 里，但那个地址是坏的。',
+    group: 'Sitemap & indexing',
+    groupZh: 'Sitemap 与收录',
+  },
+  'site/sitemap-unlisted': {
+    zh: '该收录的页面没列进 sitemap.xml。',
+    group: 'Sitemap & indexing',
+    groupZh: 'Sitemap 与收录',
+  },
+  'site/soft-404': {
+    zh: '200 配一个错误页 —— 软 404。',
+    group: 'Sitemap & indexing',
+    groupZh: 'Sitemap 与收录',
+  },
+  'site/redirect-chain': {
+    zh: '要跳好几跳才到 —— 链条越短越好。',
+    group: 'Sitemap & indexing',
+    groupZh: 'Sitemap 与收录',
+  },
+  'site/canonical-invalid-target': {
+    zh: 'canonical 指向的页面不存在。',
+    group: 'Sitemap & indexing',
+    groupZh: 'Sitemap 与收录',
+  },
+  'site/canonical-noindex-conflict': {
+    zh: '同时有 canonical 与 noindex —— 两条指令打架。',
+    group: 'Sitemap & indexing',
+    groupZh: 'Sitemap 与收录',
+  },
+  'site/hreflang-not-self-referencing': {
+    zh: '多语言版本没有各自指向自己。',
+    group: 'Sitemap & indexing',
+    groupZh: 'Sitemap 与收录',
+  },
+  'site/duplicate-title': {
+    zh: '多页共用同一个标题。',
+    group: 'Duplicates',
+    groupZh: '重复内容',
+  },
+  'site/duplicate-description': {
+    zh: '多页共用同一条描述。',
+    group: 'Duplicates',
+    groupZh: '重复内容',
+  },
+  'site/url-variant-duplicate': {
+    zh: '同一个页面挂在几个地址下 —— 信号会被拆散。',
+    group: 'Duplicates',
+    groupZh: '重复内容',
+  },
+  'site/robots-syntax': {
+    zh: 'robots.txt 里有 Google 不认的指令 —— 整条被忽略，且不报错。',
+    group: 'Duplicates',
+    groupZh: '重复内容',
+  },
   'seo/opengraph-image-svg': {
     zh: 'og:image 是 SVG —— 分享平台不渲染 SVG，卡片会没有图。',
     group: 'Media & sharing',
@@ -265,6 +347,9 @@ const GROUP_ORDER = [
   'llms.txt',
   'Structured data',
   'Answer-engine readiness',
+  'Site structure',
+  'Sitemap & indexing',
+  'Duplicates',
 ];
 
 /**
@@ -291,7 +376,9 @@ async function loadRules() {
       if (!Array.isArray(mod.RULES)) {
         throw new Error('RULES is not an array');
       }
-      return { rules: mod.RULES, source: pkgDir };
+      // 站点级规则在单独的注册表里(它们要整站输入),这里拼起来一起展示
+      const siteRules = Array.isArray(mod.SITE_RULES) ? mod.SITE_RULES : [];
+      return { rules: [...mod.RULES, ...siteRules], source: pkgDir };
     } catch (err) {
       errors.push(`${dir}: ${err.message}`);
     }
@@ -371,6 +458,18 @@ const GROUP_ANSWERS = {
     en: 'Whether enough of the page is server-rendered to be read, with headings shaped like questions.',
     zh: '页面有多少是服务端渲染、读得到，标题是不是问句形状。',
   },
+  'Site structure': {
+    en: 'Whether crawlers can reach every page: nothing links to it, it is too deep, or it is cut off from the home page.',
+    zh: '爬虫够不够得到每一页：没人链它、藏得太深、或者跟首页断开。',
+  },
+  'Sitemap & indexing': {
+    en: 'Whether the sitemap matches the site: noindex pages listed, dead URLs listed, pages missing, soft 404s, redirect chains, contradictory canonicals.',
+    zh: 'sitemap 说的和实际的对不对得上：列了却 noindex、列了却 404、该列没列、软 404、重定向链、canonical 自相矛盾。',
+  },
+  'Duplicates': {
+    en: 'Whether the same content lives at several addresses, or several pages share one title.',
+    zh: '同一个内容是不是挂在几个地址下，或者几页共用一个标题。',
+  },
 };
 
   // Group the rules, preserving the engine's execution order inside a group.
@@ -411,6 +510,7 @@ const GROUP_ANSWERS = {
     ruleCount: out.length,
     seoCount: out.filter((r) => r.family === 'seo').length,
     aeoCount: out.filter((r) => r.family === 'aeo').length,
+    siteCount: out.filter((r) => r.family === 'site').length,
     severityCounts: {
       error: out.filter((r) => r.severity === 'error').length,
       warning: out.filter((r) => r.severity === 'warning').length,
@@ -443,7 +543,7 @@ async function main() {
       process.exit(1);
     }
     console.log(
-      `rules.json is up to date (${catalog.ruleCount} rules, ${catalog.seoCount} seo + ${catalog.aeoCount} aeo).`
+      `rules.json is up to date (${catalog.ruleCount} rules, ${catalog.seoCount} seo + ${catalog.aeoCount} aeo + ${catalog.siteCount} site).`
     );
     return;
   }
@@ -451,7 +551,7 @@ async function main() {
   await writeFile(OUT_FILE, json, 'utf8');
   console.log(
     `Wrote rules.json — ${catalog.ruleCount} rules ` +
-      `(${catalog.seoCount} SEO + ${catalog.aeoCount} AEO/GEO), ` +
+      `(${catalog.seoCount} SEO + ${catalog.aeoCount} AEO/GEO + ${catalog.siteCount} site), ` +
       `${catalog.groups.length} groups.`
   );
   console.log(`Engine source: ${source}`);

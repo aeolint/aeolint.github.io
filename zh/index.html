@@ -806,7 +806,7 @@ Info (3):
 
 <section id="rules">
   <div class="wrap">
-    <h2>39 条规则全清单</h2>
+    <h2>55 条规则全清单</h2>
     <p class="section-lede">
       19 条 SEO 技术规则，20 条 AEO/GEO 规则。这份清单直接由
       规则引擎生成，不会和 CLI 实际检查的内容对不上。
@@ -1374,6 +1374,134 @@ Info (3):
             </tbody>
           </table>
         </div>
+        <h3 class="rule-group">站点结构</h3>
+        <p class="section-lede">爬虫够不够得到每一页：没人链它、藏得太深、或者跟首页断开。</p>
+        <div class="table-wrap">
+          <table class="rules">
+            <caption class="sr-only">站点结构</caption>
+            <thead>
+              <tr>
+                <th scope="col">规则 ID</th>
+                <th scope="col">级别</th>
+                <th scope="col">检查什么</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><code class="rid">site/orphan-page</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>没有任何页面链到它 —— 爬虫顺着链接走不到这一页。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/unreachable-page</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>有人链它，但它跟首页断开 —— 那一簇页面整体够不到。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/deep-page</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>离首页超过三下 —— 抓取预算到不了那么深。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/hub-page</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>站内链接最集中的一页 —— 站点的枢纽（结构提示，不是权威判断）。</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="rule-group">Sitemap 与收录</h3>
+        <p class="section-lede">sitemap 说的和实际的对不对得上：列了却 noindex、列了却 404、该列没列、软 404、重定向链、canonical 自相矛盾。</p>
+        <div class="table-wrap">
+          <table class="rules">
+            <caption class="sr-only">Sitemap 与收录</caption>
+            <thead>
+              <tr>
+                <th scope="col">规则 ID</th>
+                <th scope="col">级别</th>
+                <th scope="col">检查什么</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><code class="rid">site/sitemap-noindex</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>列在 sitemap.xml 里，却写着不许索引 —— 两条指令互相抵消。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/sitemap-dead-url</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>列在 sitemap.xml 里，但那个地址是坏的。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/sitemap-unlisted</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>该收录的页面没列进 sitemap.xml。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/soft-404</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>200 配一个错误页 —— 软 404。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/redirect-chain</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>要跳好几跳才到 —— 链条越短越好。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/canonical-invalid-target</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>canonical 指向的页面不存在。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/canonical-noindex-conflict</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>同时有 canonical 与 noindex —— 两条指令打架。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/hreflang-not-self-referencing</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>多语言版本没有各自指向自己。</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="rule-group">重复内容</h3>
+        <p class="section-lede">同一个内容是不是挂在几个地址下，或者几页共用一个标题。</p>
+        <div class="table-wrap">
+          <table class="rules">
+            <caption class="sr-only">重复内容</caption>
+            <thead>
+              <tr>
+                <th scope="col">规则 ID</th>
+                <th scope="col">级别</th>
+                <th scope="col">检查什么</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><code class="rid">site/duplicate-title</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>多页共用同一个标题。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/duplicate-description</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>多页共用同一条描述。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/url-variant-duplicate</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>同一个页面挂在几个地址下 —— 信号会被拆散。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/robots-syntax</code></td>
+            <td><span class="sev sev-error">错误</span></td>
+            <td>robots.txt 里有 Google 不认的指令 —— 整条被忽略，且不报错。</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
   </div>
 </section>
 
@@ -1422,7 +1550,7 @@ Info (3):
       <a class="btn btn-primary" href="https://www.x-cmd.com/aeolint/">现在就检测你的网站 →</a>
       <a class="btn btn-secondary" href="#install">改用 CLI</a>
     </div>
-    <p class="cta-note">免费开源 · MIT OR Apache-2.0 · 39 条规则</p>
+    <p class="cta-note">免费开源 · MIT OR Apache-2.0 · 55 条规则</p>
   </div>
 </section>
 

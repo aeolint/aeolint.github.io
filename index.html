@@ -835,7 +835,7 @@ Info (3):
 
 <section id="rules">
   <div class="wrap">
-    <h2>The 39 rules</h2>
+    <h2>The 55 rules</h2>
     <p class="section-lede">
       19 technical SEO rules and 20 AEO/GEO rules, grouped
       by what they are for. This list is generated directly from the rule engine, so it
@@ -1404,6 +1404,134 @@ Info (3):
             </tbody>
           </table>
         </div>
+        <h3 class="rule-group">Site structure</h3>
+        <p class="section-lede">Whether crawlers can reach every page: nothing links to it, it is too deep, or it is cut off from the home page.</p>
+        <div class="table-wrap">
+          <table class="rules">
+            <caption class="sr-only">Site structure</caption>
+            <thead>
+              <tr>
+                <th scope="col">Rule ID</th>
+                <th scope="col">Severity</th>
+                <th scope="col">What it checks</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><code class="rid">site/orphan-page</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>Some page on the site links to this page.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/unreachable-page</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>This page is reachable from the home page.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/deep-page</code></td>
+            <td><span class="sev sev-info">Info</span></td>
+            <td>This page is not more than three clicks from the home page.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/hub-page</code></td>
+            <td><span class="sev sev-info">Info</span></td>
+            <td>The site has a page most of its links point to.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="rule-group">Sitemap &amp; indexing</h3>
+        <p class="section-lede">Whether the sitemap matches the site: noindex pages listed, dead URLs listed, pages missing, soft 404s, redirect chains, contradictory canonicals.</p>
+        <div class="table-wrap">
+          <table class="rules">
+            <caption class="sr-only">Sitemap &amp; indexing</caption>
+            <thead>
+              <tr>
+                <th scope="col">Rule ID</th>
+                <th scope="col">Severity</th>
+                <th scope="col">What it checks</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><code class="rid">site/sitemap-noindex</code></td>
+            <td><span class="sev sev-error">Error</span></td>
+            <td>Pages listed in sitemap.xml can be indexed.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/sitemap-dead-url</code></td>
+            <td><span class="sev sev-error">Error</span></td>
+            <td>Every URL in sitemap.xml answers with a 2xx status.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/sitemap-unlisted</code></td>
+            <td><span class="sev sev-info">Info</span></td>
+            <td>Indexable pages are listed in sitemap.xml.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/soft-404</code></td>
+            <td><span class="sev sev-error">Error</span></td>
+            <td>A 200 response does not carry an error page.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/redirect-chain</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>Pages are reached in one redirect, not a chain.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/canonical-invalid-target</code></td>
+            <td><span class="sev sev-error">Error</span></td>
+            <td>The canonical URL points at a page that exists.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/canonical-noindex-conflict</code></td>
+            <td><span class="sev sev-error">Error</span></td>
+            <td>A page does not have both a canonical link and a noindex.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/hreflang-not-self-referencing</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>Each language version canonicalises to itself.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="rule-group">Duplicates</h3>
+        <p class="section-lede">Whether the same content lives at several addresses, or several pages share one title.</p>
+        <div class="table-wrap">
+          <table class="rules">
+            <caption class="sr-only">Duplicates</caption>
+            <thead>
+              <tr>
+                <th scope="col">Rule ID</th>
+                <th scope="col">Severity</th>
+                <th scope="col">What it checks</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><code class="rid">site/duplicate-title</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>Every page has its own title.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/duplicate-description</code></td>
+            <td><span class="sev sev-info">Info</span></td>
+            <td>Every page has its own meta description.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/url-variant-duplicate</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>One page does not live at several addresses.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">site/robots-syntax</code></td>
+            <td><span class="sev sev-error">Error</span></td>
+            <td>robots.txt only uses the four directives Google honours.</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
   </div>
 </section>
 
@@ -1457,7 +1585,7 @@ Info (3):
       <a class="btn btn-primary" href="https://www.x-cmd.com/aeolint/">Check your website now →</a>
       <a class="btn btn-secondary" href="#install">Install the CLI instead</a>
     </div>
-    <p class="cta-note">Free and open source · MIT OR Apache-2.0 · 39 rules</p>
+    <p class="cta-note">Free and open source · MIT OR Apache-2.0 · 55 rules</p>
   </div>
 </section>
 

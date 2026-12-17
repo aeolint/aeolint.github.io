@@ -1,13 +1,14 @@
 {
   "generatedBy": "scripts/gen-rules.mjs",
   "source": "@aeolint/core",
-  "ruleCount": 39,
+  "ruleCount": 55,
   "seoCount": 19,
   "aeoCount": 20,
+  "siteCount": 16,
   "severityCounts": {
-    "error": 10,
-    "warning": 18,
-    "info": 11
+    "error": 16,
+    "warning": 24,
+    "info": 15
   },
   "groups": [
     {
@@ -119,6 +120,46 @@
         "aeo/tldr-missing",
         "aeo/answer-first-missing",
         "aeo/query-coverage-missing"
+      ]
+    },
+    {
+      "name": "Site structure",
+      "nameZh": "站点结构",
+      "answer": "Whether crawlers can reach every page: nothing links to it, it is too deep, or it is cut off from the home page.",
+      "answerZh": "爬虫够不够得到每一页：没人链它、藏得太深、或者跟首页断开。",
+      "rules": [
+        "site/orphan-page",
+        "site/unreachable-page",
+        "site/deep-page",
+        "site/hub-page"
+      ]
+    },
+    {
+      "name": "Sitemap & indexing",
+      "nameZh": "Sitemap 与收录",
+      "answer": "Whether the sitemap matches the site: noindex pages listed, dead URLs listed, pages missing, soft 404s, redirect chains, contradictory canonicals.",
+      "answerZh": "sitemap 说的和实际的对不对得上：列了却 noindex、列了却 404、该列没列、软 404、重定向链、canonical 自相矛盾。",
+      "rules": [
+        "site/sitemap-noindex",
+        "site/sitemap-dead-url",
+        "site/sitemap-unlisted",
+        "site/soft-404",
+        "site/redirect-chain",
+        "site/canonical-invalid-target",
+        "site/canonical-noindex-conflict",
+        "site/hreflang-not-self-referencing"
+      ]
+    },
+    {
+      "name": "Duplicates",
+      "nameZh": "重复内容",
+      "answer": "Whether the same content lives at several addresses, or several pages share one title.",
+      "answerZh": "同一个内容是不是挂在几个地址下，或者几页共用一个标题。",
+      "rules": [
+        "site/duplicate-title",
+        "site/duplicate-description",
+        "site/url-variant-duplicate",
+        "site/robots-syntax"
       ]
     }
   ],
@@ -512,6 +553,166 @@
       "checksZh": "页面没有覆盖到用户问的那个问题（缺哪些词）。",
       "group": "Answer-engine readiness",
       "groupZh": "答案引擎就绪度"
+    },
+    {
+      "id": "site/orphan-page",
+      "family": "site",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "Some page on the site links to this page.",
+      "checksZh": "没有任何页面链到它 —— 爬虫顺着链接走不到这一页。",
+      "group": "Site structure",
+      "groupZh": "站点结构"
+    },
+    {
+      "id": "site/unreachable-page",
+      "family": "site",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "This page is reachable from the home page.",
+      "checksZh": "有人链它，但它跟首页断开 —— 那一簇页面整体够不到。",
+      "group": "Site structure",
+      "groupZh": "站点结构"
+    },
+    {
+      "id": "site/deep-page",
+      "family": "site",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "This page is not more than three clicks from the home page.",
+      "checksZh": "离首页超过三下 —— 抓取预算到不了那么深。",
+      "group": "Site structure",
+      "groupZh": "站点结构"
+    },
+    {
+      "id": "site/hub-page",
+      "family": "site",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "The site has a page most of its links point to.",
+      "checksZh": "站内链接最集中的一页 —— 站点的枢纽（结构提示，不是权威判断）。",
+      "group": "Site structure",
+      "groupZh": "站点结构"
+    },
+    {
+      "id": "site/sitemap-noindex",
+      "family": "site",
+      "severity": "error",
+      "alsoSeverity": null,
+      "checks": "Pages listed in sitemap.xml can be indexed.",
+      "checksZh": "列在 sitemap.xml 里，却写着不许索引 —— 两条指令互相抵消。",
+      "group": "Sitemap & indexing",
+      "groupZh": "Sitemap 与收录"
+    },
+    {
+      "id": "site/sitemap-dead-url",
+      "family": "site",
+      "severity": "error",
+      "alsoSeverity": null,
+      "checks": "Every URL in sitemap.xml answers with a 2xx status.",
+      "checksZh": "列在 sitemap.xml 里，但那个地址是坏的。",
+      "group": "Sitemap & indexing",
+      "groupZh": "Sitemap 与收录"
+    },
+    {
+      "id": "site/sitemap-unlisted",
+      "family": "site",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "Indexable pages are listed in sitemap.xml.",
+      "checksZh": "该收录的页面没列进 sitemap.xml。",
+      "group": "Sitemap & indexing",
+      "groupZh": "Sitemap 与收录"
+    },
+    {
+      "id": "site/soft-404",
+      "family": "site",
+      "severity": "error",
+      "alsoSeverity": null,
+      "checks": "A 200 response does not carry an error page.",
+      "checksZh": "200 配一个错误页 —— 软 404。",
+      "group": "Sitemap & indexing",
+      "groupZh": "Sitemap 与收录"
+    },
+    {
+      "id": "site/redirect-chain",
+      "family": "site",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "Pages are reached in one redirect, not a chain.",
+      "checksZh": "要跳好几跳才到 —— 链条越短越好。",
+      "group": "Sitemap & indexing",
+      "groupZh": "Sitemap 与收录"
+    },
+    {
+      "id": "site/canonical-invalid-target",
+      "family": "site",
+      "severity": "error",
+      "alsoSeverity": null,
+      "checks": "The canonical URL points at a page that exists.",
+      "checksZh": "canonical 指向的页面不存在。",
+      "group": "Sitemap & indexing",
+      "groupZh": "Sitemap 与收录"
+    },
+    {
+      "id": "site/canonical-noindex-conflict",
+      "family": "site",
+      "severity": "error",
+      "alsoSeverity": null,
+      "checks": "A page does not have both a canonical link and a noindex.",
+      "checksZh": "同时有 canonical 与 noindex —— 两条指令打架。",
+      "group": "Sitemap & indexing",
+      "groupZh": "Sitemap 与收录"
+    },
+    {
+      "id": "site/hreflang-not-self-referencing",
+      "family": "site",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "Each language version canonicalises to itself.",
+      "checksZh": "多语言版本没有各自指向自己。",
+      "group": "Sitemap & indexing",
+      "groupZh": "Sitemap 与收录"
+    },
+    {
+      "id": "site/duplicate-title",
+      "family": "site",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "Every page has its own title.",
+      "checksZh": "多页共用同一个标题。",
+      "group": "Duplicates",
+      "groupZh": "重复内容"
+    },
+    {
+      "id": "site/duplicate-description",
+      "family": "site",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "Every page has its own meta description.",
+      "checksZh": "多页共用同一条描述。",
+      "group": "Duplicates",
+      "groupZh": "重复内容"
+    },
+    {
+      "id": "site/url-variant-duplicate",
+      "family": "site",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "One page does not live at several addresses.",
+      "checksZh": "同一个页面挂在几个地址下 —— 信号会被拆散。",
+      "group": "Duplicates",
+      "groupZh": "重复内容"
+    },
+    {
+      "id": "site/robots-syntax",
+      "family": "site",
+      "severity": "error",
+      "alsoSeverity": null,
+      "checks": "robots.txt only uses the four directives Google honours.",
+      "checksZh": "robots.txt 里有 Google 不认的指令 —— 整条被忽略，且不报错。",
+      "group": "Duplicates",
+      "groupZh": "重复内容"
     }
   ]
 }
