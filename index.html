@@ -118,6 +118,14 @@
         },
         {
           "@type": "Question",
+          "name": "Do you check my meta keywords tag?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, and that is deliberate. Google stopped using the keywords meta tag in 2009 and its docs now say the tag has no effect on indexing or ranking at all — checking it would only give you false reassurance. AEOLint spends the budget where engines actually look: the title, image alt text, response headers, and whether an AI crawler is allowed in."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Is AEOLint free?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -1415,6 +1423,8 @@ Info (3):
       <dd>It is helpful but not mandatory, and AEOLint treats it that way — a missing /llms.txt is an informational finding, never an error. Publish one if you want to give AI agents a curated map of your site; do not assume it is what gets you cited.</dd>
       <dt>Does the AI crawler rule block me from using my content for training?</dt>
       <dd>No, and that is the point of the split. Blocking GPTBot, ClaudeBot, Google-Extended, CCBot or Bytespider — the training crawlers — is a warning, because that is a legitimate choice. Blocking OAI-SearchBot, Claude-SearchBot or PerplexityBot — the crawlers that fetch pages to cite them in answers — is an error, because it removes you from AI results entirely.</dd>
+      <dt>Do you check my meta keywords tag?</dt>
+      <dd>No, and that is deliberate. Google stopped using the keywords meta tag in 2009 and its docs now say the tag has no effect on indexing or ranking at all — checking it would only give you false reassurance. AEOLint spends the budget where engines actually look: the title, image alt text, response headers, and whether an AI crawler is allowed in.</dd>
       <dt>Is AEOLint free?</dt>
       <dd>Yes. AEOLint is free and open source, licensed MIT OR Apache-2.0. The web app and the CLI both cost $0 and there is no account, no key and no usage cap.</dd>
       <dt>Does it check my site from the outside or from the inside?</dt>
