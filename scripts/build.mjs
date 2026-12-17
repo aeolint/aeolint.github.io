@@ -522,12 +522,13 @@ ${CSS}
     <div class="tagline">Audit your website for Google, ChatGPT, and Perplexity — SEO, AEO and GEO in one pass.</div>
     <p class="lede">
       What does it take to be ready for Google, ChatGPT and Perplexity? AEOLint is a
-      one-stop static checker for the modern web. It reads a page once and grades it across
+      one-stop static audit **tool** for the modern web. It reads a page once and grades it across
       three lenses at the same time: <strong>SEO</strong> (the technical
       foundation), <strong>AEO</strong> (Answer Engine Optimization — can ChatGPT and
       Perplexity crawl, parse and quote you?) and <strong>GEO</strong> (Generative Engine
       Optimization — the same content, measured for how well a generative engine can
-      extract and cite it). 31 rules, one pass, one score.
+      extract and cite it). 31 rules, one pass, one score — so you know whether your
+      site is SEO-friendly and easy for AI to quote.
     </p>
     <p class="lede">
       The premise is simple: <strong>SEO is the foundation, AEO/GEO is the increment for
@@ -582,14 +583,16 @@ ${CSS}
       <div class="card">
         <span class="tag">AEO</span>
         <h3>llms.txt checker</h3>
-        <p>Whether <code>/llms.txt</code> exists, is non-empty, has an H1 title, a
+        <p>Whether <code>/llms.txt</code> exists, follows the llms.txt
+        <strong>specification</strong>, is non-empty, has an H1 title, a
         blockquote summary, links to your key pages, and uses the
         <code>- [Title](url): description</code> link format.</p>
       </div>
       <div class="card">
         <span class="tag">AEO</span>
         <h3>Structured data &amp; answer readiness</h3>
-        <p>JSON-LD presence, valid JSON, and a high-value type
+        <p>JSON-LD presence, valid JSON (a schema <strong>validator</strong> stops at
+        "does it parse"; we also check the type), and a high-value type
         (<code>FAQPage</code>, <code>HowTo</code>, <code>Article</code>,
         <code>Organization</code>). Plus enough server-rendered text for a crawler to
         read, question-shaped headings, and a first paragraph that leads with the
@@ -955,10 +958,11 @@ ${CSS}
     <div class="tagline">体检你的网站，让它同时面对 Google、ChatGPT 与 Perplexity —— SEO、AEO 与 GEO 一次查清。</div>
     <p class="lede">
       你的站能被 Google、ChatGPT 与 Perplexity 读懂吗？AEOLint 是面向新一代互联网的
-      一站式静态检查器。一次读取页面，同时从三个维度打分：
+      一站式静态检查**工具**。一次读取页面，同时从三个维度打分：
       <strong>SEO</strong>（传统技术地基）、<strong>AEO</strong>（答案引擎优化 —— ChatGPT 与
       Perplexity 能不能抓取、解析并引用你）、<strong>GEO</strong>（生成式引擎优化 ——
-      同一份内容，衡量生成式引擎能否抽取与引用）。31 条规则，一次扫描，一个分数。
+      同一份内容，衡量生成式引擎能否抽取与引用）。31 条规则，一次扫描，一个分数 ——
+      让��知道自己的站到底 SEO 友好不友好、AI 引用不引用得动。
     </p>
     <p class="lede">
       道理很简单：<strong>SEO 是地基，AEO/GEO 是 AI 时代的增量。</strong>
