@@ -1,18 +1,20 @@
 {
   "generatedBy": "scripts/gen-rules.mjs",
   "source": "@aeolint/core",
-  "ruleCount": 31,
-  "seoCount": 16,
-  "aeoCount": 15,
+  "ruleCount": 39,
+  "seoCount": 19,
+  "aeoCount": 20,
   "severityCounts": {
     "error": 10,
-    "warning": 12,
-    "info": 9
+    "warning": 18,
+    "info": 11
   },
   "groups": [
     {
       "name": "Page metadata",
       "nameZh": "页面元信息",
+      "answer": "Whether the page says what it is — title, description, language, viewport.",
+      "answerZh": "页面有没有说清自己是什么 —— 标题、描述、语言、视口。",
       "rules": [
         "seo/title-missing",
         "seo/title-length",
@@ -23,6 +25,8 @@
     {
       "name": "Headings & content structure",
       "nameZh": "标题与内容结构",
+      "answer": "One H1, and a heading order a reader (or a crawler) can actually follow.",
+      "answerZh": "只有一个 H1，标题层级是读者（与爬虫）跟得下去的。",
       "rules": [
         "seo/h1-missing",
         "seo/h1-multiple",
@@ -32,6 +36,8 @@
     {
       "name": "Canonical & indexing",
       "nameZh": "Canonical 与收录",
+      "answer": "Which URL is the real one, and whether the page asks to be indexed.",
+      "answerZh": "哪个 URL 才是真的，以及页面要不要被索引。",
       "rules": [
         "seo/canonical-missing",
         "seo/canonical-invalid",
@@ -44,6 +50,8 @@
     {
       "name": "HTTP & delivery",
       "nameZh": "HTTP 与交付",
+      "answer": "Whether the response is a 2xx, and whether the headers agree with the page.",
+      "answerZh": "响应是不是 2xx，响应头与页面自己说的是不是一回事。",
       "rules": [
         "seo/http-status"
       ]
@@ -51,14 +59,21 @@
     {
       "name": "Media & sharing",
       "nameZh": "媒体与分享",
+      "answer": "Whether images carry alt text, and whether the share card carries a picture.",
+      "answerZh": "图片有没有 alt，分享卡片有没有图。",
       "rules": [
         "seo/img-alt-missing",
-        "seo/opengraph-missing"
+        "seo/opengraph-missing",
+        "seo/opengraph-image-svg",
+        "seo/opengraph-url-mismatch",
+        "seo/twitter-card-missing"
       ]
     },
     {
       "name": "AI crawler access",
       "nameZh": "AI 爬虫准入",
+      "answer": "Whether robots.txt lets the AI crawlers that cite pages through — and keeps the ones that train separate.",
+      "answerZh": "robots.txt 放不放行\"会引用你页面\"的那类 AI 爬虫，并把\"拿去训练\"的那类分开。",
       "rules": [
         "aeo/ai-crawler-blocked",
         "aeo/ai-crawler-not-allowed",
@@ -68,18 +83,25 @@
     {
       "name": "llms.txt",
       "nameZh": "llms.txt",
+      "answer": "Whether /llms.txt exists, has a title and a summary, and links that resolve.",
+      "answerZh": "/llms.txt 在不在，有没有标题与摘要，里面的链接打不打得开。",
       "rules": [
         "aeo/llms-txt-missing",
         "aeo/llms-txt-empty",
         "aeo/llms-txt-title-missing",
         "aeo/llms-txt-summary-missing",
         "aeo/llms-txt-links-missing",
-        "aeo/llms-txt-link-format"
+        "aeo/llms-txt-link-format",
+        "aeo/llms-txt-link-unreachable",
+        "aeo/llms-full-txt-missing",
+        "aeo/llms-full-txt-empty"
       ]
     },
     {
       "name": "Structured data",
       "nameZh": "结构化数据",
+      "answer": "Whether JSON-LD is present, is valid JSON, and is of a type an answer engine can lift.",
+      "answerZh": "JSON-LD 在不在、是不是合法 JSON、类型是不是答案引擎拿得动的。",
       "rules": [
         "aeo/jsonld-missing",
         "aeo/jsonld-invalid",
@@ -89,10 +111,14 @@
     {
       "name": "Answer-engine readiness",
       "nameZh": "答案引擎就绪度",
+      "answer": "Whether enough of the page is server-rendered to be read, with headings shaped like questions.",
+      "answerZh": "页面有多少是服务端渲染、读得到，标题是不是问句形状。",
       "rules": [
         "aeo/content-thin",
         "aeo/question-headings-missing",
-        "aeo/tldr-missing"
+        "aeo/tldr-missing",
+        "aeo/answer-first-missing",
+        "aeo/query-coverage-missing"
       ]
     }
   ],
@@ -258,6 +284,36 @@
       "groupZh": "Canonical 与收录"
     },
     {
+      "id": "seo/opengraph-image-svg",
+      "family": "seo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "The og:image is a raster image (sharing platforms do not render SVG).",
+      "checksZh": "og:image 是 SVG —— 分享平台不渲染 SVG，卡片会没有图。",
+      "group": "Media & sharing",
+      "groupZh": "媒体与分享"
+    },
+    {
+      "id": "seo/opengraph-url-mismatch",
+      "family": "seo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "og:url and the canonical link point at the same URL.",
+      "checksZh": "og:image 的地址与图片本身对不上。",
+      "group": "Media & sharing",
+      "groupZh": "媒体与分享"
+    },
+    {
+      "id": "seo/twitter-card-missing",
+      "family": "seo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "The page has a twitter:card.",
+      "checksZh": "页面有 twitter:card 标签。",
+      "group": "Media & sharing",
+      "groupZh": "媒体与分享"
+    },
+    {
       "id": "aeo/ai-crawler-blocked",
       "family": "aeo",
       "severity": "error",
@@ -404,6 +460,56 @@
       "alsoSeverity": null,
       "checks": "The first paragraph leads with the conclusion.",
       "checksZh": "首段以结论开头。",
+      "group": "Answer-engine readiness",
+      "groupZh": "答案引擎就绪度"
+    },
+    {
+      "id": "aeo/answer-first-missing",
+      "family": "aeo",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "Every h2 / h3 section opens with a paragraph that answers it.",
+      "checksZh": "每个小节后面先给一句答案（≤60 词），再展开。",
+      "group": "Answer-engine readiness",
+      "groupZh": "答案引擎就绪度"
+    },
+    {
+      "id": "aeo/llms-txt-link-unreachable",
+      "family": "aeo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "The links in llms.txt actually open.",
+      "checksZh": "llms.txt 里的链接打不开。",
+      "group": "llms.txt",
+      "groupZh": "llms.txt"
+    },
+    {
+      "id": "aeo/llms-full-txt-missing",
+      "family": "aeo",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "llms-full.txt exists next to llms.txt.",
+      "checksZh": "没有 llms-full.txt（可选文件，缺了只是提示）。",
+      "group": "llms.txt",
+      "groupZh": "llms.txt"
+    },
+    {
+      "id": "aeo/llms-full-txt-empty",
+      "family": "aeo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "llms-full.txt is not empty.",
+      "checksZh": "llms-full.txt 在，但是空的。",
+      "group": "llms.txt",
+      "groupZh": "llms.txt"
+    },
+    {
+      "id": "aeo/query-coverage-missing",
+      "family": "aeo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "The page covers the question the caller asked.",
+      "checksZh": "页面没有覆盖到用户问的那个问题（缺哪些词）。",
       "group": "Answer-engine readiness",
       "groupZh": "答案引擎就绪度"
     }

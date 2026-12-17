@@ -110,6 +110,7 @@ function renderRules(catalog, lang) {
         .join('\n');
 
       return `        <h3 class="rule-group">${esc(name)}</h3>
+        <p class="section-lede">${esc(lang === 'zh' ? group.answerZh : group.answer)}</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">${esc(name)}</caption>
@@ -723,6 +724,10 @@ aeolint check ./dist --json --fail-under 80</code></pre>
     <pre><code>${esc(sample.terminal)}</code></pre>
 
     <h3>JSON for CI and agents</h3>
+    <p class="section-lede">
+      The same report as JSON, so a pipeline or an agent can read it without parsing
+      the terminal output.
+    </p>
     <pre><code>${esc(sample.json)}</code></pre>
 
     <h3>Scoring</h3>
@@ -743,6 +748,7 @@ aeolint check ./dist --json --fail-under 80</code></pre>
     </p>
 
     <h3 class="rule-group">SEO — the technical foundation</h3>
+    <p class="section-lede">The technical floor: if these fail, nothing else about the page matters.</p>
     <div class="table-wrap">
       <table class="rules">
         <caption class="sr-only">SEO rules</caption>
@@ -773,6 +779,7 @@ ${catalog.groups
     </div>
 
     <h3 class="rule-group">AEO / GEO — the AI-era increment</h3>
+    <p class="section-lede">The AI-era half: whether an answer engine can reach the page, read it and cite it.</p>
     <div class="table-wrap">
       <table class="rules">
         <caption class="sr-only">AEO and GEO rules</caption>
@@ -803,6 +810,7 @@ ${catalog.groups
     </div>
 
     <h3 class="rule-group">Grouped by concern</h3>
+    <p class="section-lede">The same rules, sorted by what you would want to fix first.</p>
 ${rules}
   </div>
 </section>
@@ -810,6 +818,10 @@ ${rules}
 <section id="faq">
   <div class="wrap">
     <h2>FAQ</h2>
+    <p class="section-lede">
+      The questions people actually ask — what the rules mean, and when to reach for
+      the CLI instead of the web app.
+    </p>
     ${renderFaq('en')}
   </div>
 </section>
@@ -1141,6 +1153,7 @@ aeolint check ./dist --json --fail-under 80</code></pre>
     </p>
 
     <h3 class="rule-group">SEO —— 技术地基</h3>
+    <p class="section-lede">技术上的地板 —— 这些不过，页面别的都白说。</p>
     <div class="table-wrap">
       <table class="rules">
         <caption class="sr-only">SEO 规则</caption>
@@ -1171,6 +1184,7 @@ ${catalog.groups
     </div>
 
     <h3 class="rule-group">AEO / GEO —— AI 时代的增量</h3>
+    <p class="section-lede">面向 AI 的那一半 —— 答案引擎能不能够到、读得懂、引用得走。</p>
     <div class="table-wrap">
       <table class="rules">
         <caption class="sr-only">AEO 与 GEO 规则</caption>
@@ -1201,6 +1215,7 @@ ${catalog.groups
     </div>
 
     <h3 class="rule-group">按关注点分组</h3>
+    <p class="section-lede">同一批规则，换个排法 —— 按"先修哪个"排。</p>
 ${rules}
   </div>
 </section>

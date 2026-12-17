@@ -797,13 +797,14 @@ Info (3):
 
 <section id="rules">
   <div class="wrap">
-    <h2>31 条规则全清单</h2>
+    <h2>39 条规则全清单</h2>
     <p class="section-lede">
-      16 条 SEO 技术规则，15 条 AEO/GEO 规则。这份清单直接由
+      19 条 SEO 技术规则，20 条 AEO/GEO 规则。这份清单直接由
       规则引擎生成，不会和 CLI 实际检查的内容对不上。
     </p>
 
     <h3 class="rule-group">SEO —— 技术地基</h3>
+    <p class="section-lede">技术上的地板 —— 这些不过，页面别的都白说。</p>
     <div class="table-wrap">
       <table class="rules">
         <caption class="sr-only">SEO 规则</caption>
@@ -891,11 +892,27 @@ Info (3):
             <td><span class="sev sev-warning">警告</span></td>
             <td>og:title、og:description、og:image 三者齐全。</td>
           </tr>
+          <tr>
+            <td><code class="rid">seo/opengraph-image-svg</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>og:image 是 SVG —— 分享平台不渲染 SVG，卡片会没有图。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/opengraph-url-mismatch</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>og:image 的地址与图片本身对不上。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/twitter-card-missing</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>页面有 twitter:card 标签。</td>
+          </tr>
         </tbody>
       </table>
     </div>
 
     <h3 class="rule-group">AEO / GEO —— AI 时代的增量</h3>
+    <p class="section-lede">面向 AI 的那一半 —— 答案引擎能不能够到、读得懂、引用得走。</p>
     <div class="table-wrap">
       <table class="rules">
         <caption class="sr-only">AEO 与 GEO 规则</caption>
@@ -949,6 +966,21 @@ Info (3):
             <td>链接使用 `- [Title](url): description` 格式。</td>
           </tr>
           <tr>
+            <td><code class="rid">aeo/llms-txt-link-unreachable</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>llms.txt 里的链接打不开。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-full-txt-missing</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>没有 llms-full.txt（可选文件，缺了只是提示）。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-full-txt-empty</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>llms-full.txt 在，但是空的。</td>
+          </tr>
+          <tr>
             <td><code class="rid">aeo/jsonld-missing</code></td>
             <td><span class="sev sev-warning">警告</span></td>
             <td>存在 JSON-LD 结构化数据。</td>
@@ -978,12 +1010,24 @@ Info (3):
             <td><span class="sev sev-info">提示</span></td>
             <td>首段以结论开头。</td>
           </tr>
+          <tr>
+            <td><code class="rid">aeo/answer-first-missing</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>每个小节后面先给一句答案（≤60 词），再展开。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/query-coverage-missing</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>页面没有覆盖到用户问的那个问题（缺哪些词）。</td>
+          </tr>
         </tbody>
       </table>
     </div>
 
     <h3 class="rule-group">按关注点分组</h3>
+    <p class="section-lede">同一批规则，换个排法 —— 按"先修哪个"排。</p>
         <h3 class="rule-group">页面元信息</h3>
+        <p class="section-lede">页面有没有说清自己是什么 —— 标题、描述、语言、视口。</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">页面元信息</caption>
@@ -1019,6 +1063,7 @@ Info (3):
           </table>
         </div>
         <h3 class="rule-group">标题与内容结构</h3>
+        <p class="section-lede">只有一个 H1，标题层级是读者（与爬虫）跟得下去的。</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">标题与内容结构</caption>
@@ -1049,6 +1094,7 @@ Info (3):
           </table>
         </div>
         <h3 class="rule-group">Canonical 与收录</h3>
+        <p class="section-lede">哪个 URL 才是真的，以及页面要不要被索引。</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">Canonical 与收录</caption>
@@ -1094,6 +1140,7 @@ Info (3):
           </table>
         </div>
         <h3 class="rule-group">HTTP 与交付</h3>
+        <p class="section-lede">响应是不是 2xx，响应头与页面自己说的是不是一回事。</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">HTTP 与交付</caption>
@@ -1114,6 +1161,7 @@ Info (3):
           </table>
         </div>
         <h3 class="rule-group">媒体与分享</h3>
+        <p class="section-lede">图片有没有 alt，分享卡片有没有图。</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">媒体与分享</caption>
@@ -1135,10 +1183,26 @@ Info (3):
             <td><span class="sev sev-warning">警告</span></td>
             <td>og:title、og:description、og:image 三者齐全。</td>
           </tr>
+          <tr>
+            <td><code class="rid">seo/opengraph-image-svg</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>og:image 是 SVG —— 分享平台不渲染 SVG，卡片会没有图。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/opengraph-url-mismatch</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>og:image 的地址与图片本身对不上。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/twitter-card-missing</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>页面有 twitter:card 标签。</td>
+          </tr>
             </tbody>
           </table>
         </div>
         <h3 class="rule-group">AI 爬虫准入</h3>
+        <p class="section-lede">robots.txt 放不放行&quot;会引用你页面&quot;的那类 AI 爬虫，并把&quot;拿去训练&quot;的那类分开。</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">AI 爬虫准入</caption>
@@ -1169,6 +1233,7 @@ Info (3):
           </table>
         </div>
         <h3 class="rule-group">llms.txt</h3>
+        <p class="section-lede">/llms.txt 在不在，有没有标题与摘要，里面的链接打不打得开。</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">llms.txt</caption>
@@ -1210,10 +1275,26 @@ Info (3):
             <td><span class="sev sev-warning">警告</span></td>
             <td>链接使用 `- [Title](url): description` 格式。</td>
           </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-txt-link-unreachable</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>llms.txt 里的链接打不开。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-full-txt-missing</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>没有 llms-full.txt（可选文件，缺了只是提示）。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-full-txt-empty</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>llms-full.txt 在，但是空的。</td>
+          </tr>
             </tbody>
           </table>
         </div>
         <h3 class="rule-group">结构化数据</h3>
+        <p class="section-lede">JSON-LD 在不在、是不是合法 JSON、类型是不是答案引擎拿得动的。</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">结构化数据</caption>
@@ -1244,6 +1325,7 @@ Info (3):
           </table>
         </div>
         <h3 class="rule-group">答案引擎就绪度</h3>
+        <p class="section-lede">页面有多少是服务端渲染、读得到，标题是不是问句形状。</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">答案引擎就绪度</caption>
@@ -1269,6 +1351,16 @@ Info (3):
             <td><code class="rid">aeo/tldr-missing</code></td>
             <td><span class="sev sev-info">提示</span></td>
             <td>首段以结论开头。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/answer-first-missing</code></td>
+            <td><span class="sev sev-info">提示</span></td>
+            <td>每个小节后面先给一句答案（≤60 词），再展开。</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/query-coverage-missing</code></td>
+            <td><span class="sev sev-warning">警告</span></td>
+            <td>页面没有覆盖到用户问的那个问题（缺哪些词）。</td>
           </tr>
             </tbody>
           </table>
@@ -1319,7 +1411,7 @@ Info (3):
       <a class="btn btn-primary" href="https://www.x-cmd.com/aeolint/">现在就检测你的网站 →</a>
       <a class="btn btn-secondary" href="#install">改用 CLI</a>
     </div>
-    <p class="cta-note">免费开源 · MIT OR Apache-2.0 · 31 条规则</p>
+    <p class="cta-note">免费开源 · MIT OR Apache-2.0 · 39 条规则</p>
   </div>
 </section>
 

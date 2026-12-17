@@ -56,6 +56,46 @@ const SDK_CANDIDATES = [
  * engine. Only what the engine does not know is.
  */
 const EXTRAS = {
+  'seo/opengraph-image-svg': {
+    zh: 'og:image 是 SVG —— 分享平台不渲染 SVG，卡片会没有图。',
+    group: 'Media & sharing',
+    groupZh: '媒体与分享',
+  },
+  'seo/opengraph-url-mismatch': {
+    zh: 'og:image 的地址与图片本身对不上。',
+    group: 'Media & sharing',
+    groupZh: '媒体与分享',
+  },
+  'seo/twitter-card-missing': {
+    zh: '页面有 twitter:card 标签。',
+    group: 'Media & sharing',
+    groupZh: '媒体与分享',
+  },
+  'aeo/answer-first-missing': {
+    zh: '每个小节后面先给一句答案（≤60 词），再展开。',
+    group: 'Answer-engine readiness',
+    groupZh: '答案引擎就绪度',
+  },
+  'aeo/llms-txt-link-unreachable': {
+    zh: 'llms.txt 里的链接打不开。',
+    group: 'llms.txt',
+    groupZh: 'llms.txt',
+  },
+  'aeo/llms-full-txt-missing': {
+    zh: '没有 llms-full.txt（可选文件，缺了只是提示）。',
+    group: 'llms.txt',
+    groupZh: 'llms.txt',
+  },
+  'aeo/llms-full-txt-empty': {
+    zh: 'llms-full.txt 在，但是空的。',
+    group: 'llms.txt',
+    groupZh: 'llms.txt',
+  },
+  'aeo/query-coverage-missing': {
+    zh: '页面没有覆盖到用户问的那个问题（缺哪些词）。',
+    group: 'Answer-engine readiness',
+    groupZh: '答案引擎就绪度',
+  },
   'seo/title-missing': {
     zh: '页面存在 <title> 元素。',
     group: 'Page metadata',
@@ -288,6 +328,51 @@ function buildCatalog(rules) {
     );
   }
 
+/**
+ * 每组一句"这组查什么"。
+ *
+ * 为什么要有：AEOLint 的 answer-first 规则要求每个标题后面先给一句答案 ——
+ * 自家规则扫自家页面时响的，正是这些地方。
+ */
+const GROUP_ANSWERS = {
+  'Page metadata': {
+    en: 'Whether the page says what it is — title, description, language, viewport.',
+    zh: '页面有没有说清自己是什么 —— 标题、描述、语言、视口。',
+  },
+  'Headings & content structure': {
+    en: 'One H1, and a heading order a reader (or a crawler) can actually follow.',
+    zh: '只有一个 H1，标题层级是读者（与爬虫）跟得下去的。',
+  },
+  'Canonical & indexing': {
+    en: 'Which URL is the real one, and whether the page asks to be indexed.',
+    zh: '哪个 URL 才是真的，以及页面要不要被索引。',
+  },
+  'HTTP & delivery': {
+    en: 'Whether the response is a 2xx, and whether the headers agree with the page.',
+    zh: '响应是不是 2xx，响应头与页面自己说的是不是一回事。',
+  },
+  'Media & sharing': {
+    en: 'Whether images carry alt text, and whether the share card carries a picture.',
+    zh: '图片有没有 alt，分享卡片有没有图。',
+  },
+  'AI crawler access': {
+    en: 'Whether robots.txt lets the AI crawlers that cite pages through — and keeps the ones that train separate.',
+    zh: 'robots.txt 放不放行"会引用你页面"的那类 AI 爬虫，并把"拿去训练"的那类分开。',
+  },
+  'llms.txt': {
+    en: 'Whether /llms.txt exists, has a title and a summary, and links that resolve.',
+    zh: '/llms.txt 在不在，有没有标题与摘要，里面的链接打不打得开。',
+  },
+  'Structured data': {
+    en: 'Whether JSON-LD is present, is valid JSON, and is of a type an answer engine can lift.',
+    zh: 'JSON-LD 在不在、是不是合法 JSON、类型是不是答案引擎拿得动的。',
+  },
+  'Answer-engine readiness': {
+    en: 'Whether enough of the page is server-rendered to be read, with headings shaped like questions.',
+    zh: '页面有多少是服务端渲染、读得到，标题是不是问句形状。',
+  },
+};
+
   // Group the rules, preserving the engine's execution order inside a group.
   const groups = [];
   for (const name of GROUP_ORDER) {
@@ -296,6 +381,8 @@ function buildCatalog(rules) {
     groups.push({
       name,
       nameZh: members[0].groupZh,
+      answer: GROUP_ANSWERS[name]?.en ?? '',
+      answerZh: GROUP_ANSWERS[name]?.zh ?? '',
       rules: members.map((r) => r.id),
     });
   }
@@ -306,7 +393,13 @@ function buildCatalog(rules) {
     if (known.has(r.group)) continue;
     let g = groups.find((x) => x.name === r.group);
     if (!g) {
-      g = { name: r.group, nameZh: r.groupZh, rules: [] };
+      g = {
+        name: r.group,
+        nameZh: r.groupZh,
+        answer: GROUP_ANSWERS[r.group]?.en ?? '',
+        answerZh: GROUP_ANSWERS[r.group]?.zh ?? '',
+        rules: [],
+      };
       groups.push(g);
     }
     g.rules.push(r.id);

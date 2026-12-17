@@ -679,6 +679,10 @@ Info (3):
       at: body &gt; p</code></pre>
 
     <h3>JSON for CI and agents</h3>
+    <p class="section-lede">
+      The same report as JSON, so a pipeline or an agent can read it without parsing
+      the terminal output.
+    </p>
     <pre><code>{
   &quot;version&quot;: &quot;0.1.0&quot;,
   &quot;target&quot;: &quot;https://example.com&quot;,
@@ -820,14 +824,15 @@ Info (3):
 
 <section id="rules">
   <div class="wrap">
-    <h2>The 31 rules</h2>
+    <h2>The 39 rules</h2>
     <p class="section-lede">
-      16 technical SEO rules and 15 AEO/GEO rules, grouped
+      19 technical SEO rules and 20 AEO/GEO rules, grouped
       by what they are for. This list is generated directly from the rule engine, so it
       cannot drift from what the CLI actually checks.
     </p>
 
     <h3 class="rule-group">SEO — the technical foundation</h3>
+    <p class="section-lede">The technical floor: if these fail, nothing else about the page matters.</p>
     <div class="table-wrap">
       <table class="rules">
         <caption class="sr-only">SEO rules</caption>
@@ -915,11 +920,27 @@ Info (3):
             <td><span class="sev sev-warning">Warning</span></td>
             <td>og:title, og:description and og:image are all present.</td>
           </tr>
+          <tr>
+            <td><code class="rid">seo/opengraph-image-svg</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>The og:image is a raster image (sharing platforms do not render SVG).</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/opengraph-url-mismatch</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>og:url and the canonical link point at the same URL.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/twitter-card-missing</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>The page has a twitter:card.</td>
+          </tr>
         </tbody>
       </table>
     </div>
 
     <h3 class="rule-group">AEO / GEO — the AI-era increment</h3>
+    <p class="section-lede">The AI-era half: whether an answer engine can reach the page, read it and cite it.</p>
     <div class="table-wrap">
       <table class="rules">
         <caption class="sr-only">AEO and GEO rules</caption>
@@ -973,6 +994,21 @@ Info (3):
             <td>Links use the `- [Title](url): description` format.</td>
           </tr>
           <tr>
+            <td><code class="rid">aeo/llms-txt-link-unreachable</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>The links in llms.txt actually open.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-full-txt-missing</code></td>
+            <td><span class="sev sev-info">Info</span></td>
+            <td>llms-full.txt exists next to llms.txt.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-full-txt-empty</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>llms-full.txt is not empty.</td>
+          </tr>
+          <tr>
             <td><code class="rid">aeo/jsonld-missing</code></td>
             <td><span class="sev sev-warning">Warning</span></td>
             <td>JSON-LD structured data exists.</td>
@@ -1002,12 +1038,24 @@ Info (3):
             <td><span class="sev sev-info">Info</span></td>
             <td>The first paragraph leads with the conclusion.</td>
           </tr>
+          <tr>
+            <td><code class="rid">aeo/answer-first-missing</code></td>
+            <td><span class="sev sev-info">Info</span></td>
+            <td>Every h2 / h3 section opens with a paragraph that answers it.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/query-coverage-missing</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>The page covers the question the caller asked.</td>
+          </tr>
         </tbody>
       </table>
     </div>
 
     <h3 class="rule-group">Grouped by concern</h3>
+    <p class="section-lede">The same rules, sorted by what you would want to fix first.</p>
         <h3 class="rule-group">Page metadata</h3>
+        <p class="section-lede">Whether the page says what it is — title, description, language, viewport.</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">Page metadata</caption>
@@ -1043,6 +1091,7 @@ Info (3):
           </table>
         </div>
         <h3 class="rule-group">Headings &amp; content structure</h3>
+        <p class="section-lede">One H1, and a heading order a reader (or a crawler) can actually follow.</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">Headings &amp; content structure</caption>
@@ -1073,6 +1122,7 @@ Info (3):
           </table>
         </div>
         <h3 class="rule-group">Canonical &amp; indexing</h3>
+        <p class="section-lede">Which URL is the real one, and whether the page asks to be indexed.</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">Canonical &amp; indexing</caption>
@@ -1118,6 +1168,7 @@ Info (3):
           </table>
         </div>
         <h3 class="rule-group">HTTP &amp; delivery</h3>
+        <p class="section-lede">Whether the response is a 2xx, and whether the headers agree with the page.</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">HTTP &amp; delivery</caption>
@@ -1138,6 +1189,7 @@ Info (3):
           </table>
         </div>
         <h3 class="rule-group">Media &amp; sharing</h3>
+        <p class="section-lede">Whether images carry alt text, and whether the share card carries a picture.</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">Media &amp; sharing</caption>
@@ -1159,10 +1211,26 @@ Info (3):
             <td><span class="sev sev-warning">Warning</span></td>
             <td>og:title, og:description and og:image are all present.</td>
           </tr>
+          <tr>
+            <td><code class="rid">seo/opengraph-image-svg</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>The og:image is a raster image (sharing platforms do not render SVG).</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/opengraph-url-mismatch</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>og:url and the canonical link point at the same URL.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">seo/twitter-card-missing</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>The page has a twitter:card.</td>
+          </tr>
             </tbody>
           </table>
         </div>
         <h3 class="rule-group">AI crawler access</h3>
+        <p class="section-lede">Whether robots.txt lets the AI crawlers that cite pages through — and keeps the ones that train separate.</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">AI crawler access</caption>
@@ -1193,6 +1261,7 @@ Info (3):
           </table>
         </div>
         <h3 class="rule-group">llms.txt</h3>
+        <p class="section-lede">Whether /llms.txt exists, has a title and a summary, and links that resolve.</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">llms.txt</caption>
@@ -1234,10 +1303,26 @@ Info (3):
             <td><span class="sev sev-warning">Warning</span></td>
             <td>Links use the `- [Title](url): description` format.</td>
           </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-txt-link-unreachable</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>The links in llms.txt actually open.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-full-txt-missing</code></td>
+            <td><span class="sev sev-info">Info</span></td>
+            <td>llms-full.txt exists next to llms.txt.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/llms-full-txt-empty</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>llms-full.txt is not empty.</td>
+          </tr>
             </tbody>
           </table>
         </div>
         <h3 class="rule-group">Structured data</h3>
+        <p class="section-lede">Whether JSON-LD is present, is valid JSON, and is of a type an answer engine can lift.</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">Structured data</caption>
@@ -1268,6 +1353,7 @@ Info (3):
           </table>
         </div>
         <h3 class="rule-group">Answer-engine readiness</h3>
+        <p class="section-lede">Whether enough of the page is server-rendered to be read, with headings shaped like questions.</p>
         <div class="table-wrap">
           <table class="rules">
             <caption class="sr-only">Answer-engine readiness</caption>
@@ -1294,6 +1380,16 @@ Info (3):
             <td><span class="sev sev-info">Info</span></td>
             <td>The first paragraph leads with the conclusion.</td>
           </tr>
+          <tr>
+            <td><code class="rid">aeo/answer-first-missing</code></td>
+            <td><span class="sev sev-info">Info</span></td>
+            <td>Every h2 / h3 section opens with a paragraph that answers it.</td>
+          </tr>
+          <tr>
+            <td><code class="rid">aeo/query-coverage-missing</code></td>
+            <td><span class="sev sev-warning">Warning</span></td>
+            <td>The page covers the question the caller asked.</td>
+          </tr>
             </tbody>
           </table>
         </div>
@@ -1303,6 +1399,10 @@ Info (3):
 <section id="faq">
   <div class="wrap">
     <h2>FAQ</h2>
+    <p class="section-lede">
+      The questions people actually ask — what the rules mean, and when to reach for
+      the CLI instead of the web app.
+    </p>
     <dl class="faq">
       <dt>What is AEO?</dt>
       <dd>AEO is Answer Engine Optimization — the practice of making sure AI answer engines such as ChatGPT Search, Perplexity and Google AI Overviews can crawl, parse and quote your page. It shares most of its plumbing with SEO but adds requirements around crawler access, structured data and how directly your prose answers a question.</dd>
@@ -1344,7 +1444,7 @@ Info (3):
       <a class="btn btn-primary" href="https://www.x-cmd.com/aeolint/">Check your website now →</a>
       <a class="btn btn-secondary" href="#install">Install the CLI instead</a>
     </div>
-    <p class="cta-note">Free and open source · MIT OR Apache-2.0 · 31 rules</p>
+    <p class="cta-note">Free and open source · MIT OR Apache-2.0 · 39 rules</p>
   </div>
 </section>
 
