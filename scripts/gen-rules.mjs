@@ -102,7 +102,7 @@ const EXTRAS = {
     groupZh: '页面元信息',
   },
   'seo/title-length': {
-    zh: '标题长度在 10-60 字符之间。',
+    zh: '标题说清这页是什么（太短：Warning，异常长：Info —— Google 没有字符数上限）。',
     group: 'Page metadata',
     groupZh: '页面元信息',
   },
@@ -112,7 +112,7 @@ const EXTRAS = {
     groupZh: '页面元信息',
   },
   'seo/description-length': {
-    zh: '描述长度在 50-160 字符之间。',
+    zh: '描述说清这页是什么（太短：Warning，异常长：Info —— Google 没有字符数上限）。',
     group: 'Page metadata',
     groupZh: '页面元信息',
   },
@@ -122,12 +122,12 @@ const EXTRAS = {
     groupZh: '标题与内容结构',
   },
   'seo/h1-multiple': {
-    zh: '页面有且仅有一个 <h1>。',
+    zh: '页面有一个明确的主标题（多个不会被 Google 惩罚）。',
     group: 'Headings & content structure',
     groupZh: '标题与内容结构',
   },
   'seo/heading-order': {
-    zh: '标题层级不跳级（不会从 h1 直接跳到 h3）。',
+    zh: '标题层级不跳级（不会从 h1 直接跳到 h3）—— 是语义与读屏器的事，不影响排名。',
     group: 'Headings & content structure',
     groupZh: '标题与内容结构',
   },
@@ -233,7 +233,7 @@ const EXTRAS = {
     groupZh: '结构化数据',
   },
   'aeo/jsonld-type-suboptimal': {
-    zh: '使用了高价值类型（FAQPage、HowTo、Article、Organization）。',
+    zh: '用了 Google 仍在支持的类型（Article、Organization、BreadcrumbList、Product 等）。',
     group: 'Structured data',
     groupZh: '结构化数据',
   },

@@ -444,10 +444,10 @@ footer a { color: var(--accent-2); }
       <div class="card">
         <span class="tag">AEO</span>
         <h3>结构化数据与答案就绪度</h3>
-        <p>JSON-LD 有没有、JSON 合不合法、类型是不是高价值类型
-        （<code>FAQPage</code>、<code>HowTo</code>、<code>Article</code>、
-        <code>Organization</code>）。再加上正文是否有足够的服务端渲染文本、标题是不是
-        疑问句式、首段有没有先给结论。</p>
+        <p>JSON-LD 有没有、JSON 合不合法、类型是不是 Google 仍在支持的
+        （<code>Article</code>、<code>Organization</code>、
+        <code>BreadcrumbList</code>、<code>Product</code>）。再加上正文是否有足够的
+        服务端渲染文本、标题是不是疑问句式、首段有没有先给结论。</p>
       </div>
     </div>
   </div>
@@ -828,8 +828,8 @@ Info (3):
           </tr>
           <tr>
             <td><code class="rid">seo/title-length</code></td>
-            <td><span class="sev sev-warning">警告</span></td>
-            <td>标题长度在 10-60 字符之间。</td>
+            <td><span class="sev sev-warning">警告 / 提示</span></td>
+            <td>标题说清这页是什么（太短：Warning，异常长：Info —— Google 没有字符数上限）。</td>
           </tr>
           <tr>
             <td><code class="rid">seo/description-missing</code></td>
@@ -838,8 +838,8 @@ Info (3):
           </tr>
           <tr>
             <td><code class="rid">seo/description-length</code></td>
-            <td><span class="sev sev-warning">警告</span></td>
-            <td>描述长度在 50-160 字符之间。</td>
+            <td><span class="sev sev-warning">警告 / 提示</span></td>
+            <td>描述说清这页是什么（太短：Warning，异常长：Info —— Google 没有字符数上限）。</td>
           </tr>
           <tr>
             <td><code class="rid">seo/h1-missing</code></td>
@@ -849,12 +849,12 @@ Info (3):
           <tr>
             <td><code class="rid">seo/h1-multiple</code></td>
             <td><span class="sev sev-warning">警告</span></td>
-            <td>页面有且仅有一个 &lt;h1&gt;。</td>
+            <td>页面有一个明确的主标题（多个不会被 Google 惩罚）。</td>
           </tr>
           <tr>
             <td><code class="rid">seo/heading-order</code></td>
             <td><span class="sev sev-warning">警告</span></td>
-            <td>标题层级不跳级（不会从 h1 直接跳到 h3）。</td>
+            <td>标题层级不跳级（不会从 h1 直接跳到 h3）—— 是语义与读屏器的事，不影响排名。</td>
           </tr>
           <tr>
             <td><code class="rid">seo/canonical-missing</code></td>
@@ -1002,7 +1002,7 @@ Info (3):
           <tr>
             <td><code class="rid">aeo/jsonld-type-suboptimal</code></td>
             <td><span class="sev sev-info">提示</span></td>
-            <td>使用了高价值类型（FAQPage、HowTo、Article、Organization）。</td>
+            <td>用了 Google 仍在支持的类型（Article、Organization、BreadcrumbList、Product 等）。</td>
           </tr>
           <tr>
             <td><code class="rid">aeo/content-thin</code></td>
@@ -1055,8 +1055,8 @@ Info (3):
           </tr>
           <tr>
             <td><code class="rid">seo/title-length</code></td>
-            <td><span class="sev sev-warning">警告</span></td>
-            <td>标题长度在 10-60 字符之间。</td>
+            <td><span class="sev sev-warning">警告 / 提示</span></td>
+            <td>标题说清这页是什么（太短：Warning，异常长：Info —— Google 没有字符数上限）。</td>
           </tr>
           <tr>
             <td><code class="rid">seo/description-missing</code></td>
@@ -1065,8 +1065,8 @@ Info (3):
           </tr>
           <tr>
             <td><code class="rid">seo/description-length</code></td>
-            <td><span class="sev sev-warning">警告</span></td>
-            <td>描述长度在 50-160 字符之间。</td>
+            <td><span class="sev sev-warning">警告 / 提示</span></td>
+            <td>描述说清这页是什么（太短：Warning，异常长：Info —— Google 没有字符数上限）。</td>
           </tr>
             </tbody>
           </table>
@@ -1092,12 +1092,12 @@ Info (3):
           <tr>
             <td><code class="rid">seo/h1-multiple</code></td>
             <td><span class="sev sev-warning">警告</span></td>
-            <td>页面有且仅有一个 &lt;h1&gt;。</td>
+            <td>页面有一个明确的主标题（多个不会被 Google 惩罚）。</td>
           </tr>
           <tr>
             <td><code class="rid">seo/heading-order</code></td>
             <td><span class="sev sev-warning">警告</span></td>
-            <td>标题层级不跳级（不会从 h1 直接跳到 h3）。</td>
+            <td>标题层级不跳级（不会从 h1 直接跳到 h3）—— 是语义与读屏器的事，不影响排名。</td>
           </tr>
             </tbody>
           </table>
@@ -1328,7 +1328,7 @@ Info (3):
           <tr>
             <td><code class="rid">aeo/jsonld-type-suboptimal</code></td>
             <td><span class="sev sev-info">提示</span></td>
-            <td>使用了高价值类型（FAQPage、HowTo、Article、Organization）。</td>
+            <td>用了 Google 仍在支持的类型（Article、Organization、BreadcrumbList、Product 等）。</td>
           </tr>
             </tbody>
           </table>

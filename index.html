@@ -453,11 +453,11 @@ footer a { color: var(--accent-2); }
         <span class="tag">AEO</span>
         <h3>Structured data &amp; answer readiness</h3>
         <p>JSON-LD presence, valid JSON (a schema <strong>validator</strong> stops at
-        "does it parse"; we also check the type), and a high-value type
-        (<code>FAQPage</code>, <code>HowTo</code>, <code>Article</code>,
-        <code>Organization</code>). Plus enough server-rendered text for a crawler to
-        read, question-shaped headings, and a first paragraph that leads with the
-        conclusion.</p>
+        "does it parse"; we also check the type), and a type Google still documents
+        (<code>Article</code>, <code>Organization</code>,
+        <code>BreadcrumbList</code>, <code>Product</code>). Plus enough
+        server-rendered text for a crawler to read, question-shaped headings, and a
+        first paragraph that leads with the conclusion.</p>
       </div>
     </div>
   </div>
@@ -858,8 +858,8 @@ Info (3):
           </tr>
           <tr>
             <td><code class="rid">seo/title-length</code></td>
-            <td><span class="sev sev-warning">Warning</span></td>
-            <td>The title is 10-60 characters.</td>
+            <td><span class="sev sev-warning">Warning / Info</span></td>
+            <td>The title says what the page is about (too short: Warning, unusually long: Info — Google publishes no character limit).</td>
           </tr>
           <tr>
             <td><code class="rid">seo/description-missing</code></td>
@@ -868,8 +868,8 @@ Info (3):
           </tr>
           <tr>
             <td><code class="rid">seo/description-length</code></td>
-            <td><span class="sev sev-warning">Warning</span></td>
-            <td>The description is 50-160 characters.</td>
+            <td><span class="sev sev-warning">Warning / Info</span></td>
+            <td>The description summarizes the page (too short: Warning, unusually long: Info — Google publishes no character limit).</td>
           </tr>
           <tr>
             <td><code class="rid">seo/h1-missing</code></td>
@@ -879,12 +879,12 @@ Info (3):
           <tr>
             <td><code class="rid">seo/h1-multiple</code></td>
             <td><span class="sev sev-warning">Warning</span></td>
-            <td>The page has exactly one &lt;h1&gt;.</td>
+            <td>The page has one clear main heading (Google does not penalize several).</td>
           </tr>
           <tr>
             <td><code class="rid">seo/heading-order</code></td>
             <td><span class="sev sev-warning">Warning</span></td>
-            <td>Heading levels do not skip (no h1 -&gt; h3).</td>
+            <td>Heading levels do not skip (no h1 -&gt; h3) — semantics and screen readers, not ranking.</td>
           </tr>
           <tr>
             <td><code class="rid">seo/canonical-missing</code></td>
@@ -1032,7 +1032,7 @@ Info (3):
           <tr>
             <td><code class="rid">aeo/jsonld-type-suboptimal</code></td>
             <td><span class="sev sev-info">Info</span></td>
-            <td>A high-value type (FAQPage, HowTo, Article, Organization) is used.</td>
+            <td>A type Google still documents is used (Article, Organization, BreadcrumbList, Product, ...).</td>
           </tr>
           <tr>
             <td><code class="rid">aeo/content-thin</code></td>
@@ -1085,8 +1085,8 @@ Info (3):
           </tr>
           <tr>
             <td><code class="rid">seo/title-length</code></td>
-            <td><span class="sev sev-warning">Warning</span></td>
-            <td>The title is 10-60 characters.</td>
+            <td><span class="sev sev-warning">Warning / Info</span></td>
+            <td>The title says what the page is about (too short: Warning, unusually long: Info — Google publishes no character limit).</td>
           </tr>
           <tr>
             <td><code class="rid">seo/description-missing</code></td>
@@ -1095,8 +1095,8 @@ Info (3):
           </tr>
           <tr>
             <td><code class="rid">seo/description-length</code></td>
-            <td><span class="sev sev-warning">Warning</span></td>
-            <td>The description is 50-160 characters.</td>
+            <td><span class="sev sev-warning">Warning / Info</span></td>
+            <td>The description summarizes the page (too short: Warning, unusually long: Info — Google publishes no character limit).</td>
           </tr>
             </tbody>
           </table>
@@ -1122,12 +1122,12 @@ Info (3):
           <tr>
             <td><code class="rid">seo/h1-multiple</code></td>
             <td><span class="sev sev-warning">Warning</span></td>
-            <td>The page has exactly one &lt;h1&gt;.</td>
+            <td>The page has one clear main heading (Google does not penalize several).</td>
           </tr>
           <tr>
             <td><code class="rid">seo/heading-order</code></td>
             <td><span class="sev sev-warning">Warning</span></td>
-            <td>Heading levels do not skip (no h1 -&gt; h3).</td>
+            <td>Heading levels do not skip (no h1 -&gt; h3) — semantics and screen readers, not ranking.</td>
           </tr>
             </tbody>
           </table>
@@ -1358,7 +1358,7 @@ Info (3):
           <tr>
             <td><code class="rid">aeo/jsonld-type-suboptimal</code></td>
             <td><span class="sev sev-info">Info</span></td>
-            <td>A high-value type (FAQPage, HowTo, Article, Organization) is used.</td>
+            <td>A type Google still documents is used (Article, Organization, BreadcrumbList, Product, ...).</td>
           </tr>
             </tbody>
           </table>

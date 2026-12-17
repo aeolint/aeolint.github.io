@@ -594,11 +594,11 @@ ${CSS}
         <span class="tag">AEO</span>
         <h3>Structured data &amp; answer readiness</h3>
         <p>JSON-LD presence, valid JSON (a schema <strong>validator</strong> stops at
-        "does it parse"; we also check the type), and a high-value type
-        (<code>FAQPage</code>, <code>HowTo</code>, <code>Article</code>,
-        <code>Organization</code>). Plus enough server-rendered text for a crawler to
-        read, question-shaped headings, and a first paragraph that leads with the
-        conclusion.</p>
+        "does it parse"; we also check the type), and a type Google still documents
+        (<code>Article</code>, <code>Organization</code>,
+        <code>BreadcrumbList</code>, <code>Product</code>). Plus enough
+        server-rendered text for a crawler to read, question-shaped headings, and a
+        first paragraph that leads with the conclusion.</p>
       </div>
     </div>
   </div>
@@ -1021,10 +1021,10 @@ ${CSS}
       <div class="card">
         <span class="tag">AEO</span>
         <h3>结构化数据与答案就绪度</h3>
-        <p>JSON-LD 有没有、JSON 合不合法、类型是不是高价值类型
-        （<code>FAQPage</code>、<code>HowTo</code>、<code>Article</code>、
-        <code>Organization</code>）。再加上正文是否有足够的服务端渲染文本、标题是不是
-        疑问句式、首段有没有先给结论。</p>
+        <p>JSON-LD 有没有、JSON 合不合法、类型是不是 Google 仍在支持的
+        （<code>Article</code>、<code>Organization</code>、
+        <code>BreadcrumbList</code>、<code>Product</code>）。再加上正文是否有足够的
+        服务端渲染文本、标题是不是疑问句式、首段有没有先给结论。</p>
       </div>
     </div>
   </div>
