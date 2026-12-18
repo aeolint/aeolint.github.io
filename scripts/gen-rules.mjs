@@ -339,6 +339,46 @@ const EXTRAS = {
     group: 'Answer-engine readiness',
     groupZh: '答案引擎就绪度',
   },
+  'seo/link-text': {
+    zh: '链接文字说清链接通向哪里（不是「点击这里」）。',
+    group: 'Links',
+    groupZh: '链接',
+  },
+  'seo/crawlable-anchors': {
+    zh: '爬虫跟得上的链接（没有 javascript: 或空 href）。',
+    group: 'Links',
+    groupZh: '链接',
+  },
+  'seo/is-crawlable': {
+    zh: '页面自己的 robots meta 没有挡住收录。',
+    group: 'Crawling & indexing',
+    groupZh: '抓取与收录',
+  },
+  'seo/hreflang-invalid': {
+    zh: 'hreflang 是语言代码，且指向绝对地址。',
+    group: 'Crawling & indexing',
+    groupZh: '抓取与收录',
+  },
+  'seo/robots-blocked': {
+    zh: 'robots.txt 没有挡住这一页。',
+    group: 'Crawling & indexing',
+    groupZh: '抓取与收录',
+  },
+  'seo/charset-missing': {
+    zh: '页面声明了自己的字符编码。',
+    group: 'Page metadata',
+    groupZh: '页面元信息',
+  },
+  'seo/viewport': {
+    zh: '页面声明了 viewport，且带 width=device-width。',
+    group: 'Mobile & rendering',
+    groupZh: '移动与渲染',
+  },
+  'seo/img-dimensions-missing': {
+    zh: '每个 <img> 都带 width 与 height。',
+    group: 'Mobile & rendering',
+    groupZh: '移动与渲染',
+  },
 };
 
 /** The group order used by the page (both languages keep the same order). */
@@ -347,6 +387,9 @@ const GROUP_ORDER = [
   'Headings & content structure',
   'Canonical & indexing',
   'HTTP & delivery',
+  'Links',
+  'Crawling & indexing',
+  'Mobile & rendering',
   'Media & sharing',
   'AI crawler access',
   'llms.txt',

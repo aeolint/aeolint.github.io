@@ -1,14 +1,14 @@
 {
   "generatedBy": "scripts/gen-rules.mjs",
   "source": "@aeolint/core",
-  "ruleCount": 56,
-  "seoCount": 19,
+  "ruleCount": 64,
+  "seoCount": 27,
   "aeoCount": 21,
   "siteCount": 16,
   "severityCounts": {
-    "error": 16,
-    "warning": 24,
-    "info": 16
+    "error": 17,
+    "warning": 30,
+    "info": 17
   },
   "groups": [
     {
@@ -20,7 +20,8 @@
         "seo/title-missing",
         "seo/title-length",
         "seo/description-missing",
-        "seo/description-length"
+        "seo/description-length",
+        "seo/charset-missing"
       ]
     },
     {
@@ -55,6 +56,37 @@
       "answerZh": "响应是不是 2xx，响应头与页面自己说的是不是一回事。",
       "rules": [
         "seo/http-status"
+      ]
+    },
+    {
+      "name": "Links",
+      "nameZh": "链接",
+      "answer": "",
+      "answerZh": "",
+      "rules": [
+        "seo/link-text",
+        "seo/crawlable-anchors"
+      ]
+    },
+    {
+      "name": "Crawling & indexing",
+      "nameZh": "抓取与收录",
+      "answer": "",
+      "answerZh": "",
+      "rules": [
+        "seo/is-crawlable",
+        "seo/hreflang-invalid",
+        "seo/robots-blocked"
+      ]
+    },
+    {
+      "name": "Mobile & rendering",
+      "nameZh": "移动与渲染",
+      "answer": "",
+      "answerZh": "",
+      "rules": [
+        "seo/viewport",
+        "seo/img-dimensions-missing"
       ]
     },
     {
@@ -354,6 +386,86 @@
       "checksZh": "页面有 twitter:card 标签。",
       "group": "Media & sharing",
       "groupZh": "媒体与分享"
+    },
+    {
+      "id": "seo/link-text",
+      "family": "seo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "Link text describes where the link leads (not \"click here\").",
+      "checksZh": "链接文字说清链接通向哪里（不是「点击这里」）。",
+      "group": "Links",
+      "groupZh": "链接"
+    },
+    {
+      "id": "seo/crawlable-anchors",
+      "family": "seo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "The links a crawler cannot follow (javascript: or empty href).",
+      "checksZh": "爬虫跟得上的链接（没有 javascript: 或空 href）。",
+      "group": "Links",
+      "groupZh": "链接"
+    },
+    {
+      "id": "seo/is-crawlable",
+      "family": "seo",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "The page's own robots meta does not block indexing.",
+      "checksZh": "页面自己的 robots meta 没有挡住收录。",
+      "group": "Crawling & indexing",
+      "groupZh": "抓取与收录"
+    },
+    {
+      "id": "seo/hreflang-invalid",
+      "family": "seo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "The hreflang values are language codes and point at absolute URLs.",
+      "checksZh": "hreflang 是语言代码，且指向绝对地址。",
+      "group": "Crawling & indexing",
+      "groupZh": "抓取与收录"
+    },
+    {
+      "id": "seo/charset-missing",
+      "family": "seo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "The page declares its character encoding.",
+      "checksZh": "页面声明了自己的字符编码。",
+      "group": "Page metadata",
+      "groupZh": "页面元信息"
+    },
+    {
+      "id": "seo/viewport",
+      "family": "seo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "The page declares a viewport with width=device-width.",
+      "checksZh": "页面声明了 viewport，且带 width=device-width。",
+      "group": "Mobile & rendering",
+      "groupZh": "移动与渲染"
+    },
+    {
+      "id": "seo/img-dimensions-missing",
+      "family": "seo",
+      "severity": "warning",
+      "alsoSeverity": null,
+      "checks": "Every <img> carries a width and a height.",
+      "checksZh": "每个 <img> 都带 width 与 height。",
+      "group": "Mobile & rendering",
+      "groupZh": "移动与渲染"
+    },
+    {
+      "id": "seo/robots-blocked",
+      "family": "seo",
+      "severity": "error",
+      "alsoSeverity": null,
+      "checks": "robots.txt does not disallow this page.",
+      "checksZh": "robots.txt 没有挡住这一页。",
+      "group": "Crawling & indexing",
+      "groupZh": "抓取与收录"
     },
     {
       "id": "aeo/ai-crawler-blocked",
