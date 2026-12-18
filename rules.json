@@ -1,14 +1,14 @@
 {
   "generatedBy": "scripts/gen-rules.mjs",
   "source": "@aeolint/core",
-  "ruleCount": 55,
+  "ruleCount": 56,
   "seoCount": 19,
-  "aeoCount": 20,
+  "aeoCount": 21,
   "siteCount": 16,
   "severityCounts": {
     "error": 16,
     "warning": 24,
-    "info": 15
+    "info": 16
   },
   "groups": [
     {
@@ -119,6 +119,7 @@
         "aeo/question-headings-missing",
         "aeo/tldr-missing",
         "aeo/answer-first-missing",
+        "aeo/passage-self-contained",
         "aeo/query-coverage-missing"
       ]
     },
@@ -511,6 +512,16 @@
       "alsoSeverity": null,
       "checks": "Every h2 / h3 section opens with a paragraph that answers it.",
       "checksZh": "每个小节后面先给一句答案（≤60 词），再展开。",
+      "group": "Answer-engine readiness",
+      "groupZh": "答案引擎就绪度"
+    },
+    {
+      "id": "aeo/passage-self-contained",
+      "family": "aeo",
+      "severity": "info",
+      "alsoSeverity": null,
+      "checks": "The answer paragraph names its subject instead of pointing back at the text above.",
+      "checksZh": "答案段落在开头就点明主体，而不是指代上文 —— 答案引擎摘的是段落，不是整页。",
       "group": "Answer-engine readiness",
       "groupZh": "答案引擎就绪度"
     },

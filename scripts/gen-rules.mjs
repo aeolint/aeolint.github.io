@@ -57,6 +57,11 @@ const SDK_CANDIDATES = [
  */
 const EXTRAS = {
 
+  'aeo/passage-self-contained': {
+    zh: '答案段落在开头就点明主体，而不是指代上文 —— 答案引擎摘的是段落，不是整页。',
+    group: 'Answer-engine readiness',
+    groupZh: '答案引擎就绪度',
+  },
   // ---- 站点级 ----
   'site/orphan-page': {
     zh: '没有任何页面链到它 —— 爬虫顺着链接走不到这一页。',
